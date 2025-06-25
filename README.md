@@ -1,49 +1,49 @@
-<<<<<<< HEAD
-# readsmart
-=======
-# React + TypeScript + Vite
+# ReadSmart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ReadSmart is a web application designed to help users read and learn like researchers. It includes features like topic selection, goal setting, and interactive reading and quiz pages.
 
-Currently, two official plugins are available:
+## Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/syedkhalid58/readsmart.git
+   ```
 
-## Expanding the ESLint configuration
+2. Navigate to the project directory:
+   ```bash
+   cd readsmart
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Running the Development Server
+
+To start the development server, run:
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+This will start the application on a local server. Open your browser and navigate to `http://localhost:3000` to view the app.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Features
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
+- **Homepage**: Select a topic and goal to begin your reading journey.
+- **Reading Page**: Explore content based on your selected topic.
+- **Quiz Page**: Test your knowledge with interactive quizzes.
+
+## Technologies Used
+
+- React
+- TypeScript
+- TailwindCSS
+- React Router
+
+## License
+
+This project is licensed under the MIT License.
     'react-x': reactX,
     'react-dom': reactDom,
   },
