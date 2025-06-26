@@ -9,6 +9,8 @@ interface QuestionData {
   reason: string;
   skill_name: string;
   hint: string; // <- new
+  missed_reason: string; // what was misunderstood
+  correct_explanation: string; // more detailed "why it's right"
 }
 
 
