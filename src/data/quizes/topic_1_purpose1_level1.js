@@ -10,7 +10,9 @@ const dummyQuizData = [
     correctIndex: 3,
     reason: "Tests whether the student can locate and understand the core aim of a method or system described in a research paper.",
     skill_name: "Identifying Purpose",
-    hint: "Revisit the section that describes how the analytics tool compares outcomes or metrics between students."
+    hint: "Revisit the section that describes how the analytics tool compares outcomes or metrics between students.",
+    missed_reason: "",
+    correct_explanation: ""
   },
   {
     question: "Which method was used to analyze the student essays?",
