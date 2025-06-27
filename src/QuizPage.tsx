@@ -21,6 +21,7 @@ interface QuizPageProps {
   quizData: QuestionData[];
 }
 
+// Repalce it to Query Param @Todo : Khalid
 export default function QuizPage({ quiz_title, quiz_instructions, quizData }: QuizPageProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
