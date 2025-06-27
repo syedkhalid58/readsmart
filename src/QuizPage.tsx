@@ -75,7 +75,7 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
   return (
     <div className="w-full flex h-screen font-sans">
       {/* Sidebar */}
-      <aside className="basis-[260px] shrink-0 bg-[#a51515] text-white flex flex-col justify-between p-10 Quiz_side_bar">
+      <aside className="w-[30%] shrink-0 bg-[#a51515] text-white flex flex-col justify-between p-10 Quiz_side_bar">
         <div>
           <div className="mb-6">
             <div className="text-xl font-bold mb-1 flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
             ) : (
               <button
                 onClick={handleNext}
-                className="bg-black text-white px-6 py-2 rounded-xl"
+                className="bg-black text-white px-6 py-2 rounded-xl disabled:opacity-50"
                 disabled={selected === null}
               >
                 NEXT

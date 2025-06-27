@@ -45,7 +45,7 @@ export default function QuizResults({
     return (
         <div className="flex h-screen font-sans text-black">
             {/* Left Sidebar */}
-            <aside className="w-[20%] bg-[#a51515] text-white p-6 flex flex-col justify-between Quiz_side_bar p-10">
+            <aside className="w-[30%] bg-[#a51515] text-white p-6 flex flex-col justify-between Quiz_side_bar p-10">
                 <div>
                     <div className="text-2xl font-bold mb-4 flex items-center gap-2">
                         <img src="/logo.svg" className="w-8 h-8" alt="ReadSmart Logo" />
@@ -75,7 +75,7 @@ export default function QuizResults({
             </aside>
 
             {/* Main Quiz Content */}
-            <main className="w-[60%] bg-[#FFFCF8] p-10  flex flex-col overflow-auto">
+            <main className="w-[100%] bg-[#FFFCF8] p-10  flex flex-col overflow-auto">
 
                 <h1 className="text-3xl font-extrabold mb-4">
                     Quiz: {quizTitle}
@@ -130,7 +130,7 @@ export default function QuizResults({
                         </div>
                     </div>
                     {/* Right Sidebar */}
-                    <aside className="w-[20%] bg-[#a51515] text-white p-10">
+                    <aside className="w-[35%] bg-[#a51515] text-white p-10 rounded-md">
                         <h2 className="text-2xl font-bold underline mb-4">Skill Assessment</h2>
                         <div className="mb-6">
                             <h3 className="font-semibold text-lg mb-2">✅ You mastered In</h3>
