@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import cartoonBoy from './assets/image1.png';
 import logo from './assets/logo-removebg.png';
 
 export default function Homepage() {
+  const navigate = useNavigate();
   const [topic, setTopic] = useState("");
   const [goal, setGoal] = useState("");
   const [showNextSection, setShowNextSection] = useState(false);
@@ -95,8 +97,11 @@ export default function Homepage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between w-[70%]">
                   <span className="text-white text-lg">Beginner</span>
-                  <button className="bg-[#F4F2EC] text-[#a51515] font-bold py-2 px-6 rounded-xl flex items-center" disabled>
-                    Start <span className="ml-2">🔒</span>
+                  <button 
+                    className="bg-[#F4F2EC] text-[#a51515] font-bold py-2 px-6 rounded-xl flex items-center"
+                    onClick={() => navigate('/reading')}
+                  >
+                    Start
                   </button>
                 </div>
                 <div className="flex items-center justify-between w-[70%]">
