@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./QuizPage.css"
+import QuizResults from "./QuizResults";
 
 interface QuestionData {
   question: string;
@@ -56,24 +57,20 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
 
   if (finished) {
     return (
-      <div className="min-h-screen bg-[#FFFCF8] flex flex-col items-center p-10">
-        <h1 className="text-4xl font-bold mb-6">Quiz Complete!</h1>
-        <ul className="max-w-3xl w-full space-y-6">
-          {quizData.map((q, i) => (
-            <li key={i}>
-              <p className="font-semibold">{i + 1}. {q.question}</p>
-              <p>
-                Your answer: <span className={answers[i] === q.correctIndex ? 'text-green-600' : 'text-red-600'}>
-                  {q.options[answers[i] ?? -1] || 'No answer'}
-                </span>
-              </p>
-              <p className="text-sm text-gray-600">Correct: {q.options[q.correctIndex]}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <QuizResults
+        quizTitle={quiz_title}
+        quizData={quizData}
+        answers={answers}
+        onRetake={() => {
+          setFinished(false);
+          setAnswers(Array(quizData.length).fill(null));
+          setSelected(null);
+          setCurrentIndex(0);
+        }}
+      />
     );
   }
+
 
   return (
     <div className="w-full flex h-screen font-sans">
