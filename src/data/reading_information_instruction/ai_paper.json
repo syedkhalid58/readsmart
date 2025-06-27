@@ -1,0 +1,17 @@
+{
+    "pdf_path":"/path",
+    "title":"Title",
+    "total_pages":24,
+    "sections":{
+        "introduction":{
+            "start_page":1,
+            "end_page":4,
+            "read_instructions_bullets":["point1","point2"]
+        },
+        "method":{
+            "start_page":1,
+            "end_page":4,
+            "read_instructions_bullets":["point1","point2"]
+        }
+    }
+}

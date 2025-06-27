@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Homepage from "./Homepage";
 import ReadingPage from "./ReadingPage";
 import QuizPage from "./QuizPage";
-import dummyQuizData from './data/quizes/topic1_quiz_level1';
+import dummyQuizData from './data/quizes/topic_1_purpose1_level1';
 
 function App() {
   return (
