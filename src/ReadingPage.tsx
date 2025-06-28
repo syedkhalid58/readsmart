@@ -3,26 +3,27 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { FaPlay, FaFileAlt, FaUndo, FaFont, FaSearch, FaPrint, FaSyncAlt } from "react-icons/fa";
 import { Document, Page } from 'react-pdf';
 
+// Define interfaces for dynamic content
+interface SectionData {
+  start_page: number;
+  end_page: number;
+  read_instructions_bullets: string[] | string[][];
+}
+
+interface InstructionData {
+  pdf_path: string;
+  title: string;
+  total_pages: number;
+  sections: {
+    [key: string]: SectionData;
+  };
+}
+
 // Set up PDF.js worker
-
-
 // import { pdfjs } from 'react-pdf';
 // console.log('pdfjs version:', pdfjs.version);
-
 // pdfjs.GlobalWorkerOptions.workerSrc =
 //   `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
-
-
-const progressSteps = [
-  { key: "title", label: "Title" },
-  { key: "abstract", label: "Abstract" },
-  { key: "introduction", label: "Introduction" },
-  { key: "relatedWork", label: "Related Work" },
-  { key: "methods", label: "Methods" },
-  { key: "results", label: "Results" },
-  { key: "discussion", label: "Discussion" },
-  { key: "conclusion", label: "Conclusion" },
-];
 
 // Define TypeScript interface for PDFViewer props
 interface PDFViewerProps {
@@ -68,16 +69,13 @@ export default function ReadingPage() {
     goal: "",
     level: ""
   });
-  const [completedSections, setCompletedSections] = useState({
-    title: false,
-    abstract: false,
-    introduction: false,
-    relatedWork: false,
-    methods: false,
-    results: false,
-    discussion: false,
-    conclusion: false
-  });
+  
+  // Dynamic instruction data
+  const [instructionData, setInstructionData] = useState<InstructionData | null>(null);
+  const [currentSectionKey, setCurrentSectionKey] = useState<string>("");
+  const [currentSectionPartIndex, setCurrentSectionPartIndex] = useState<number>(0);
+  const [completedSections, setCompletedSections] = useState<{[key: string]: boolean}>({});
+  const [pdfPath, setPdfPath] = useState<string>("/sample-research-paper.pdf");
   
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
@@ -104,11 +102,134 @@ export default function ReadingPage() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   
+  // Load instruction data based on parameters
+  const loadInstructionData = async (topic: string, goal: string, level: string) => {
+    try {
+      // Map parameter values to file naming convention
+      const topicMap: {[key: string]: string} = {
+        'ai': '1',
+        '1': '1'
+      };
+      
+      const goalMap: {[key: string]: string} = {
+        'understand': '1',
+        'analyze': '2',
+        '1': '1',
+        '2': '2'
+      };
+      
+      const levelMap: {[key: string]: string} = {
+        'beginner': '1',
+        'intermediate': '2',
+        'advanced': '3',
+        '1': '1',
+        '2': '2',
+        '3': '3'
+      };
+      
+      const topicNum = topicMap[topic.toLowerCase()] || topic;
+      const goalNum = goalMap[goal.toLowerCase()] || goal;
+      const levelNum = levelMap[level.toLowerCase()] || level;
+      
+      const fileName = `topic${topicNum}_purpose${goalNum}_level${levelNum}.json`;
+      console.log('Attempting to fetch:', fileName);
+      
+      const response = await fetch(`/data/reading_information_instruction/${fileName}`);
+      if (response.ok) {
+        const data: InstructionData = await response.json();
+        console.log('Loaded instruction data:', data);
+        setInstructionData(data);
+        setPdfPath(data.pdf_path);
+        
+        // Initialize first section
+        const sectionKeys = Object.keys(data.sections);
+        if (sectionKeys.length > 0) {
+          setCurrentSectionKey(sectionKeys[0]);
+          setCurrentSectionPartIndex(0);
+          
+          // Initialize completion status
+          const initialCompletion: {[key: string]: boolean} = {};
+          sectionKeys.forEach(key => {
+            initialCompletion[key] = false;
+          });
+          setCompletedSections(initialCompletion);
+        }
+      } else {
+        console.error('Failed to load instruction data:', response.status, response.statusText);
+        console.error('Attempted URL:', `/data/reading_information_instruction/${fileName}`);
+      }
+    } catch (error) {
+      console.error('Error loading instruction data:', error);
+    }
+  };
+
   const toggleSection = (section: keyof typeof completedSections) => {
     setCompletedSections(prev => ({
       ...prev,
       [section]: !prev[section]
     }));
+  };
+
+  // Get current section data
+  const getCurrentSection = () => {
+    if (!instructionData || !currentSectionKey) return null;
+    return instructionData.sections[currentSectionKey];
+  };
+
+  // Get current instructions
+  const getCurrentInstructions = () => {
+    const section = getCurrentSection();
+    if (!section) return [];
+    
+    const bullets = section.read_instructions_bullets;
+    if (Array.isArray(bullets[0])) {
+      // It's a list of lists, return the current part
+      return (bullets as string[][])[currentSectionPartIndex] || [];
+    } else {
+      // It's a simple list
+      return bullets as string[];
+    }
+  };
+
+  // Navigation functions
+  const handleNext = () => {
+    const section = getCurrentSection();
+    if (!section || !instructionData) return;
+    
+    const bullets = section.read_instructions_bullets;
+    if (Array.isArray(bullets[0])) {
+      // Multi-part section
+      const totalParts = (bullets as string[][]).length;
+      if (currentSectionPartIndex < totalParts - 1) {
+        // Move to next part of current section
+        setCurrentSectionPartIndex(prev => prev + 1);
+      } else {
+        // Move to next section
+        moveToNextSection();
+      }
+    } else {
+      // Single part section, move to next section
+      moveToNextSection();
+    }
+  };
+
+  const moveToNextSection = () => {
+    if (!instructionData) return;
+    
+    const sectionKeys = Object.keys(instructionData.sections);
+    const currentIndex = sectionKeys.indexOf(currentSectionKey);
+    
+    if (currentIndex < sectionKeys.length - 1) {
+      // Mark current section as completed
+      setCompletedSections(prev => ({
+        ...prev,
+        [currentSectionKey]: true
+      }));
+      
+      // Move to next section
+      setCurrentSectionKey(sectionKeys[currentIndex + 1]);
+      setCurrentSectionPartIndex(0);
+    }
   };
 
   const allCompleted = Object.values(completedSections).every(Boolean);
@@ -129,7 +250,7 @@ export default function ReadingPage() {
     changePage(1);
   }
 
-  // Parse URL parameters
+  // Parse URL parameters and load instruction data
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
     const topic = searchParams.get('topic') || "";
@@ -139,11 +260,10 @@ export default function ReadingPage() {
     console.log("URL params received:", { topic, goal, level });
     setParams({ topic, goal, level });
     
-    // You could use this information to load the appropriate PDF
-    console.log(`Loading content for: Topic=${topic}, Goal=${goal}, Level=${level}`);
-    
-    // Here you could dynamically set the PDF file based on these parameters
-    // For example: setPdfFile(`/pdfs/${topic}/${goal}/${level}.pdf`);
+    // Load instruction data if all parameters are present
+    if (topic && goal && level) {
+      loadInstructionData(topic, goal, level);
+    }
   }, [location]);
   
   // Memoize the options object to prevent unnecessary re-renders
@@ -203,28 +323,30 @@ export default function ReadingPage() {
             <div className="absolute left-[-16px] top-2 w-1 h-[calc(100%-18px)] bg-white bg-opacity-30 z-0 rounded"></div>
             {/* Steps - Smaller text and reduced spacing */}
             <ul className="relative z-10 flex flex-col gap-y-2 text-xs">
-              {progressSteps.map((step, idx) => {
-                const completed = completedSections[step.key as keyof typeof completedSections];
+              {instructionData && Object.keys(instructionData.sections).map((sectionKey) => {
+                const completed = completedSections[sectionKey];
+                const isCurrent = sectionKey === currentSectionKey;
                 return (
-                  <li key={step.key} className="flex items-center relative">
+                  <li key={sectionKey} className="flex items-center relative">
                     {/* Dot - slightly smaller */}
                     <div
                       className={`w-3 h-3 rounded-full border-2 flex-shrink-0
-                      ${completed ? 'bg-white border-white' : 'bg-[#a51515] border-white'}
+                      ${completed ? 'bg-white border-white' : 
+                        isCurrent ? 'bg-yellow-400 border-yellow-400' : 'bg-[#a51515] border-white'}
                       absolute -left-4 top-1/2 -translate-y-1/2`}
                     ></div>
                     {/* Label - smaller text */}
                     <button
-                      onClick={() => toggleSection(step.key as keyof typeof completedSections)}
+                      onClick={() => toggleSection(sectionKey)}
                       className={`
                         text-left pl-2 text-xs transition
-                        ${completed ? "font-bold text-white" : "italic text-white/70"}
-                        ${["methods", "results", "discussion", "conclusion"].includes(step.key) && completed ? "underline" : ""}
+                        ${completed ? "font-bold text-white" : 
+                          isCurrent ? "font-semibold text-yellow-200" : "italic text-white/70"}
                         hover:text-yellow-200
                       `}
                       style={{ minWidth: "100px" }}
                     >
-                      {step.label}
+                      {sectionKey.charAt(0).toUpperCase() + sectionKey.slice(1)}
                     </button>
                   </li>
                 );
@@ -299,7 +421,7 @@ export default function ReadingPage() {
         >
           <div className="flex justify-center">
             <PDFViewer
-              file="/sample-research-paper.pdf"
+              file={pdfPath}
               pageNumber={pageNumber}
               numPages={numPages}
               onLoadSuccess={onDocumentLoadSuccess}
@@ -331,68 +453,76 @@ export default function ReadingPage() {
         
         {/* Instructions content - ensure it doesn't shrink */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 w-full" style={{ minWidth: "320px" }}>
-          {/* Section progress */}
-          <div className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm">
-            <span className="text-sm font-medium text-black">Title: Completed (1/1)</span>
-            <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
-              <span className="text-white text-sm">✓</span>
-            </div>
-          </div>
           
-          <div className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm">
-            <span className="text-sm font-medium text-black">Abstract: Completed (2/2)</span>
-            <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
-              <span className="text-white text-sm">✓</span>
-            </div>
-          </div>
-          
-          <div className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm">
-            <span className="text-sm font-medium text-black">Introduction: Completed (1/1)</span>
-            <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
-              <span className="text-white text-sm">✓</span>
-            </div>
-          </div>
-          
-          <div className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm">
-            <span className="text-sm font-medium text-black">Related Work: Completed (3/3)</span>
-            <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
-              <span className="text-white text-sm">✓</span>
-            </div>
-          </div>
-
-          {/* Methods section */}
-          <div className="p-4 bg-white rounded-lg shadow-sm">
-            <div className="flex items-center justify-between mb-2">
-              <h4 className="font-medium text-black">Methods (1/3)</h4>
-              <div className="flex">
-                <div className="w-2 h-2 bg-red-600 rounded-full mx-0.5"></div>
-                <div className="w-2 h-2 bg-gray-300 rounded-full mx-0.5"></div>
-                <div className="w-2 h-2 bg-gray-300 rounded-full mx-0.5"></div>
+          {instructionData ? (
+            <>
+              {/* Current Section Display */}
+              <div className="p-4 bg-white rounded-lg shadow-sm">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-black">
+                    {currentSectionKey.charAt(0).toUpperCase() + currentSectionKey.slice(1)}
+                    {(() => {
+                      const section = getCurrentSection();
+                      if (section && Array.isArray(section.read_instructions_bullets[0])) {
+                        const totalParts = (section.read_instructions_bullets as string[][]).length;
+                        return ` (${currentSectionPartIndex + 1}/${totalParts})`;
+                      }
+                      return '';
+                    })()}
+                  </h4>
+                  <div className="flex">
+                    {(() => {
+                      const section = getCurrentSection();
+                      if (section && Array.isArray(section.read_instructions_bullets[0])) {
+                        const totalParts = (section.read_instructions_bullets as string[][]).length;
+                        return Array.from({ length: totalParts }, (_, i) => (
+                          <div
+                            key={i}
+                            className={`w-2 h-2 rounded-full mx-0.5 ${
+                              i === currentSectionPartIndex ? 'bg-red-600' : 'bg-gray-300'
+                            }`}
+                          ></div>
+                        ));
+                      }
+                      return null;
+                    })()}
+                  </div>
+                </div>
+                <ul className="text-sm space-y-3 text-black">
+                  {getCurrentInstructions().map((instruction, index) => (
+                    <li key={index} className="flex">
+                      <span className="mr-2">•</span>
+                      <span>{instruction}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            </>
+          ) : (
+            <div className="p-4 bg-gray-100 rounded-lg">
+              <p className="text-sm text-gray-600">Loading instructions...</p>
+              <p className="text-xs text-gray-500 mt-2">
+                Topic: {params.topic} | Goal: {params.goal} | Level: {params.level}
+              </p>
             </div>
-            <ul className="text-sm space-y-3 text-black">
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>The Methods section (Section 4). That's where the key steps are.</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>Look for headings like "4.3 Writer Analytics" and "4.4 Tool Design" they outline how the system works.</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>Highlight the sentences that describe how the feedback is given especially at the sentence level.</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>Pay attention to any numbered lists they break down steps clearly. Tag them as "Process".</span>
-              </li>
-              <li className="flex">
-                <span className="mr-2">•</span>
-                <span>Match the diagram (Figure 1.2) with what's described in 4.4 this helps you link visuals to text.</span>
-              </li>
-            </ul>
-          </div>
+          )}
+
+          {/* Section progress - Show completed sections */}
+          {instructionData && Object.keys(instructionData.sections).map((sectionKey) => {
+            const completed = completedSections[sectionKey];
+            if (!completed) return null;
+            
+            return (
+              <div key={sectionKey} className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm">
+                <span className="text-sm font-medium text-black">
+                  {sectionKey.charAt(0).toUpperCase() + sectionKey.slice(1)}: Completed
+                </span>
+                <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
+                  <span className="text-white text-sm">✓</span>
+                </div>
+              </div>
+            );
+          })}
           
           {/* Annotations section header */}
           <div className="pt-2 border-t border-gray-200 mt-4">
@@ -431,14 +561,48 @@ export default function ReadingPage() {
         
         {/* Bottom controls - ensure they don't shrink */}
         <div className="p-4 bg-gray-100 border-t w-full" style={{ minWidth: "320px" }}>
-          <button className="w-full py-2 bg-[#a51515] text-white font-medium rounded mb-4">
-            Next
-          </button>
-          <div className="flex justify-between">
-            <button className="px-4 py-2 bg-gray-800 text-white text-sm rounded">
-              Finish Reading
+          {instructionData && currentSectionKey ? (
+            <button 
+              onClick={handleNext}
+              className="w-full py-2 bg-[#a51515] text-white font-medium rounded mb-4 hover:bg-[#8b1010] transition-colors"
+            >
+              {(() => {
+                const section = getCurrentSection();
+                const sectionKeys = Object.keys(instructionData.sections);
+                const currentIndex = sectionKeys.indexOf(currentSectionKey);
+                const isLastSection = currentIndex === sectionKeys.length - 1;
+                
+                if (section && Array.isArray(section.read_instructions_bullets[0])) {
+                  const totalParts = (section.read_instructions_bullets as string[][]).length;
+                  const isLastPart = currentSectionPartIndex === totalParts - 1;
+                  
+                  if (isLastPart && isLastSection) {
+                    return "Complete Reading";
+                  } else if (isLastPart) {
+                    return "Next Section";
+                  } else {
+                    return "Next";
+                  }
+                } else {
+                  return isLastSection ? "Complete Reading" : "Next Section";
+                }
+              })()}
             </button>
-            <button className="px-4 py-2 bg-gray-500 text-white text-sm rounded">
+          ) : (
+            <button className="w-full py-2 bg-gray-400 text-white font-medium rounded mb-4" disabled>
+              Loading...
+            </button>
+          )}
+          
+          <div className="flex justify-center">
+            <button 
+              className={`px-6 py-2 text-sm rounded transition-colors ${
+                instructionData && Object.values(completedSections).every(Boolean)
+                  ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
+              disabled={!instructionData || !Object.values(completedSections).every(Boolean)}
+            >
               Take Quiz
             </button>
           </div>

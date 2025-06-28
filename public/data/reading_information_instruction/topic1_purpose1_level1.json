@@ -1,0 +1,42 @@
+{
+    "pdf_path":"/A General Multi-method Approach to Data-Driven Redesign of Tutoring System.pdf",
+    "title":"A General Multi-method Approach to Data-Driven Redesign of Tutoring Systems",
+    "total_pages":24,
+    "sections":{
+        "title":{
+            "start_page":1,
+            "end_page":1,
+            "read_instructions_bullets":[
+                "Read the title carefully and identify the main topic",
+                "Look for keywords that indicate the research domain",
+                "Note any specific techniques or methods mentioned"
+            ]
+        },
+        "introduction":{
+            "start_page":1,
+            "end_page":4,
+            "read_instructions_bullets":[
+                [
+                    "Read the first paragraph to understand the problem being addressed",
+                    "Identify the research gap or motivation",
+                    "Look for the research questions or objectives"
+                ],
+                [
+                    "Find the main contributions of the paper",
+                    "Understand how this work differs from previous research",
+                    "Note the paper's structure and organization"
+                ]
+            ]
+        },
+        "method":{
+            "start_page":5,
+            "end_page":12,
+            "read_instructions_bullets":[
+                "Focus on the methodology section to understand the approach",
+                "Look for diagrams or figures that illustrate the method",
+                "Identify the key algorithmic or technical contributions",
+                "Pay attention to experimental setup and evaluation metrics"
+            ]
+        }
+    }
+}

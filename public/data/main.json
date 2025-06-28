@@ -1,0 +1,15 @@
+{
+  "ai": {
+    "understand": {
+      "level1": {
+        "paper_id": "ai_paper",
+        "quiz_id": "topic_1_purpose1_level1"
+      },
+      "level2": {
+        "paper_id": "ai_paper",
+        "quiz_id": "topic_1_purpose1_level2"
+      }
+    }
+  }
+}
+

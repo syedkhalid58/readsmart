@@ -1,0 +1,60 @@
+/* PDF Text Layer Styling for Better Selection */
+.react-pdf__Page__textContent {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+.react-pdf__Page__textContent span {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+/* Custom selection styling */
+.react-pdf__Page__textContent ::selection {
+  background: rgba(255, 235, 59, 0.7);
+  color: inherit;
+}
+
+.react-pdf__Page__textContent ::-moz-selection {
+  background: rgba(255, 235, 59, 0.7);
+  color: inherit;
+}
+
+/* Ensure text layer is positioned correctly */
+.react-pdf__Page__textContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.2;
+  line-height: 1.0;
+}
+
+/* Make text layer visible for selection but invisible for reading */
+.react-pdf__Page__textContent span {
+  color: transparent;
+  position: absolute;
+  white-space: nowrap;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+/* Hover effect to show selectable areas */
+.react-pdf__Page:hover .react-pdf__Page__textContent {
+  opacity: 0.1;
+}
+
+/* Selection feedback */
+.pdf-selecting {
+  cursor: text;
+}
+
+.pdf-selecting .react-pdf__Page__textContent {
+  opacity: 0.3;
+}
