@@ -99,7 +99,14 @@ export default function Homepage() {
                   <span className="text-white text-lg">Beginner</span>
                   <button 
                     className="bg-[#F4F2EC] text-[#a51515] font-bold py-2 px-6 rounded-xl flex items-center"
-                    onClick={() => navigate('/reading')}
+                    onClick={() => {
+                      // Encode parameters properly and add console.log for debugging
+                      const encodedTopic = encodeURIComponent(topic);
+                      const encodedGoal = encodeURIComponent(goal);
+                      const url = `/reading?topic=${encodedTopic}&goal=${encodedGoal}&level=beginner`;
+                      console.log("Navigating to:", url);
+                      navigate(url);
+                    }}
                   >
                     Start
                   </button>
@@ -131,7 +138,9 @@ export default function Homepage() {
             src={cartoonBoy}
             alt="Cartoon boy"
             className="absolute right-[-200px] bottom-[-50px] w-128"
-            style={{ filter: "drop-shadow(2px 6px 10px #2222)" }}
+            style={{ filter: "drop-shadow(2px 6px 10px #2222)",zIndex: 0, // <- add this line
+    pointerEvents: "none" // <- add this line so it can't capture mouse clicks
+}}
           />
         </div>
       </div>
