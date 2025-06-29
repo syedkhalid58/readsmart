@@ -1,0 +1,42 @@
+/* Print styles for ReadSmart */
+@media print {
+  /* Hide navigation elements */
+  .left-sidebar, .tools-section, .buttons-container {
+    display: none !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .react-pdf__Page {
+    page-break-inside: avoid;
+    margin-bottom: 20px;
+  }
+  
+  /* Maximize PDF area */
+  .pdf-container {
+    width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Reset background and text colors for better printing */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Hide any modals or overlays */
+  .modal-overlay {
+    display: none !important;
+  }
+  
+  /* Add a footer with page numbers */
+  @page {
+    margin: 0.5in;
+  }
+  
+  /* Make sure all PDF content is visible */
+  .document-container {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "question": "What is the core educational idea behind Betty’s Brain?",
+    "options": [
+      "Learning by memorizing factual texts",
+      "Learning through repeated quizzes",
+      "Learning by teaching a virtual agent using a causal model",
+      "Learning by observing expert teachers"
+    ],
+    "correctIndex": 2,
+    "reason": "The system asks students to actively teach a virtual agent, Betty, by building and refining a causal map, a concrete version of 'learning by teaching'.",
+    "skill_name": "Core Learning Mechanism",
+    "hint": "See the early design goals and how the system uses teaching interactions."
+  },
+  {
+    "question": "When students struggled in the classroom, what was the main problem?",
+    "options": [
+      "They didn’t know how to build causal maps",
+      "They ignored feedback from Betty and Mr. Davis",
+      "They had too much background knowledge",
+      "They played games instead of using the system"
+    ],
+    "correctIndex": 1,
+    "reason": "Students often failed to use the feedback from quizzes and agents to revise their maps, showing a gap in self-monitoring and strategy use.",
+    "skill_name": "Feedback Usage in SRL",
+    "hint": "See the classroom implementation and what researchers discovered about student behaviors."
+  },
+  {
+    "question": "Why was the system redesigned to separate reading, quizzing, and editing views?",
+    "options": [
+      "To help students focus on one task at a time and make behavior easier to track",
+      "To reduce memory usage",
+      "To improve graphics and animations",
+      "To let students work faster"
+    ],
+    "correctIndex": 0,
+    "reason": "Separating interface views helps guide student attention and makes it easier to interpret what type of learning behavior is happening.",
+    "skill_name": "Interface and Cognitive Load",
+    "hint": "See the redesign decisions and what each change was intended to support."
+  },
+  {
+    "question": "What does 'coherence analysis' try to measure in student activity?",
+    "options": [
+      "Whether students like the system",
+      "How clearly students explain their answers",
+      "Whether student actions form a meaningful pattern toward improving the model",
+      "The time spent logged in"
+    ],
+    "correctIndex": 2,
+    "reason": "CA checks whether students are making logically connected choices, e.g., reading useful info, then making relevant edits.",
+    "skill_name": "Action Quality Analysis",
+    "hint": "Look for how the paper defines CA and what it reveals about learning patterns."
+  },
+  {
+    "question": "What does the paper’s task model help students (and researchers) understand?",
+    "options": [
+      "How to finish tasks quickly",
+      "Which links are most common in science maps",
+      "What types of tasks are needed to succeed in open-ended environments like Betty’s Brain",
+      "The best way to guess quiz answers"
+    ],
+    "correctIndex": 2,
+    "reason": "The task model breaks down learning into stages like info gathering, editing, and checking, helping clarify what learners need to do and when.",
+    "skill_name": "Task Structure Awareness",
+    "hint": "Skim the task model figure and what each level in the hierarchy represents."
+  },
+  {
+    "question": "What’s one insight from the student clusters (e.g., 'Strategic Experimenters', 'Confused Guessers')?",
+    "options": [
+      "Students with lower scores always used more time",
+      "Some students showed strong behavior even if their final score wasn’t the highest",
+      "High scores always meant high engagement",
+      "Only one cluster used the help features"
+    ],
+    "correctIndex": 1,
+    "reason": "The clusters showed that students can have very different learning paths, behavior profiles revealed effort and strategy use not visible in scores alone.",
+    "skill_name": "Learner Behavior Diversity",
+    "hint": "Look at the coherence metrics and cluster profiles in the later analysis section."
+  },
+  {
+    "question": "Why do the authors think systems like Betty’s Brain help prepare students for future learning?",
+    "options": [
+      "Because they give step-by-step instructions",
+      "Because they simulate final exams",
+      "Because they require students to make choices, adapt strategies, and reflect on outcomes",
+      "Because they use game mechanics"
+    ],
+    "correctIndex": 2,
+    "reason": "Betty’s Brain challenges students to independently decide what to do, assess their progress, and improve over time, key skills for future learning.",
+    "skill_name": "Preparation for Future Learning",
+    "hint": "Check the reflections section and rationale for open-ended learning environments."
+  }
+]

@@ -1,0 +1,43 @@
+/* Additional helper styles for PDF */
+.pdf-container .react-pdf__Document {
+  transform-origin: top center;
+  margin: 0 auto;
+  position: relative;
+}
+
+.pdf-container .react-pdf__Page {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Ensure page text layer positions correctly */
+.react-pdf__Page__textContent {
+  transform-origin: top center !important;
+  position: absolute;
+}
+
+/* Add more space for zoom */
+.document-container {
+  padding: 60px 20px;
+}
+
+/* Hide scrollbars when not in use */
+.scroll-container {
+  scrollbar-width: thin;
+  transition: scrollbar-color 0.3s ease;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.scroll-container:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.5);
+}

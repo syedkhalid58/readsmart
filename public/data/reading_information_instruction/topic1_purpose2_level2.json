@@ -1,0 +1,155 @@
+{
+    "pdf_path": "/paper2.pdf",
+    "title": "From Design to Implementation to Practice a Learning by Teaching System: Betty's Brain",
+    "total_pages": 15,
+    "sections": {
+  "Getting Started": {
+    "read_instructions_bullets": [
+      [
+        "👀 Glance at the title and abstract. What learning system is at the center of this paper?",
+        "You already know how to scan for systems like MetaTutor, now look for what *Betty’s Brain* adds that’s different."
+      ],
+      [
+        "🧠 Focus on the term 'learning by teaching'. What do you think this might involve, based on past experience?",
+        "Make a quick prediction, even a wrong one helps frame your reading."
+      ],
+      [
+        "🔁 The paper spans 10 years of research. Instead of trying to track every detail, ask: What’s the overall arc of the system’s evolution?",
+        "Skim for stages like early prototypes, classroom implementation, and redesigns."
+      ],
+      [
+        "📌 Try this strategy: Read the abstract and write one open-ended question that might guide your exploration, something like, 'How does teaching Betty help students learn?' or 'What problems did students run into using this system?'",
+        "Let this question guide what sections you pay attention to later."
+      ],
+      [
+        "🗺️ Reminder from Level 1: You are the explorer here. Skim, skip, or zoom in depending on what feels useful. There’s no penalty for not reading it all."
+      ]
+    ]
+  }, 
+  "Introduction": {
+    "read_instructions_bullets": [
+      [
+        "📍 The introduction gives you the big picture of what Betty’s Brain was designed to do.",
+        "Skim for key phrases like 'learning by teaching', 'science learners', and 'virtual agent'. These will frame how the system works."
+      ],
+      [
+        "🔄 Connect to Level 1: You already encountered systems that track student behavior (like MetaTutor). Now ask: How does *Betty’s Brain* use that behavior to support learning?",
+        "Try jotting down any similarities or contrasts you notice."
+      ],
+      [
+        "🧠 Focus on *purpose* and *design philosophy*. For example: What makes the authors believe that teaching someone else helps you learn better?",
+        "Don’t get bogged down in citations, aim to extract their core claim."
+      ],
+      [
+        "📝 Try this prompt: 'This system is based on the idea that students learn better when they ________.' Fill in the blank from your reading.",
+        "It helps turn abstract concepts into mental summaries you can reuse later."
+      ],
+      [
+        "⏭️ This section has minimal data or results, it's more about *why* they built the system and how it evolved. If you're more focused on *what worked or didn’t*, feel free to move forward soon."
+      ]
+    ]
+  },
+  "The Original Betty’s Brain Learning Environment": {
+    "read_instructions_bullets": [
+      [
+        "⚙️ This section describes how the first version of the system worked, not just *what* it had, but *why* those parts were chosen.",
+        "As you read, ask: How does each design choice try to make 'learning by teaching' happen?"
+      ],
+      [
+        "👁️ Watch for terms like 'shared representation' and 'shared responsibility'. These aren’t just buzzwords, they signal how students and agents interact.",
+        "Try explaining one of these ideas in your own words. If it’s hard, reread just that part, not the whole section."
+      ],
+      [
+        "🧠 This is where you can practice reading with a 'design lens': When they add a feature (like Betty giving emotional feedback), what problem are they trying to solve?",
+        "Use margin notes or quick highlights to mark these design–purpose connections."
+      ],
+      [
+        "📌 Skim the part about how students interact with Betty and Mr. Davis. What kinds of learning strategies are encouraged by the way the system is set up?",
+        "You don’t need to memorize features, just map how the interaction is supposed to support learning."
+      ],
+      [
+        "⏭️ If you’re mainly here to understand research findings or outcomes, you can move on once you get the system’s basic philosophy and workflow.",
+        "The fine details of how quizzes or buttons work matter more for developers than topic explorers."
+      ]
+    ]
+  },
+  "Transition into the Classroom": {
+    "read_instructions_bullets": [
+      [
+        "🏫 This section shows how theory met reality, the system moves from controlled studies into actual classrooms.",
+        "Focus here if you're curious about how tools perform in the wild, not just in labs."
+      ],
+      [
+        "👥 Look for the term 'performance dichotomy'. What does that mean in this context?",
+        "Try putting it in your own words: What kinds of students struggled, and why?"
+      ],
+      [
+        "🔍 As you read, ask: What made some students more successful? Was it knowledge, behavior, support usage?",
+        "Make a quick note or bullet list, this is great prep for spotting patterns in future papers."
+      ],
+      [
+        "🧠 Connect to Level 1: You already saw how systems like MetaTutor collected lots of learning data. Now pay attention to how Betty’s Brain researchers *interpret* those logs to identify struggling students."
+      ],
+      [
+        "📌 Tip: Skim past specific stats unless something stands out. Instead, watch for insights about behavior, things like confusion, disengagement, or failing to use feedback."
+      ],
+      [
+        "🛑 Don’t skip this section, it sets up why the system had to evolve and what challenges shaped future design. These real-world struggles often lead to deeper ideas."
+      ]
+    ]
+  },
+    "The Re-Designed Betty’s Brain": {
+    "read_instructions_bullets": [
+      [
+        "🔄 This section shows how the system was rebuilt based on classroom challenges.",
+        "Now’s your chance to see how theory (e.g. self-regulated learning, open-ended learning environments) influences design decisions."
+      ],
+      [
+        "🧠 Look out for the 'task model' diagram. Don't worry about every detail, instead, ask: What kinds of thinking or skills are these tasks trying to develop?",
+        "You’ve seen terms like 'information seeking', 'solution refinement', and 'assessment' before, now see how they’re structured into a learning sequence."
+      ],
+      [
+        "🛠️ Read for *mechanisms*, not just interface changes. For example, why limit the interface to one view at a time? What behavior are they trying to scaffold or observe?",
+        "Try this prompt: 'They changed X so that students would ________.'"
+      ],
+      [
+        "📊 Pay attention to the idea of *coherence analysis* (CA). It’s a framework for measuring how logically students link their actions.",
+        "Ask: What counts as 'coherent' behavior in this system? How does it reflect learning strategy or struggle?"
+      ],
+      [
+        "📝 Useful exercise: List 2–3 things that the redesign added, and for each one, jot why it matters for learning (not just usability).",
+        "You’re training to spot meaningful design moves, not cosmetic changes."
+      ],
+      [
+        "📌 Summary: This section gives you tools and frameworks for thinking about complex learning environments. It’s not about memorizing them, but recognizing the shift from 'what students did' to 'how we interpret their thinking from their actions.'"
+      ]
+    ]
+  },
+  "Reflections and Future Directions": {
+    "read_instructions_bullets": [
+      [
+        "🔭 This section steps back to reflect on what worked, what didn’t, and what’s next.",
+        "Read it like a set of takeaways, not just for this system, but for how to think about learning environments in general."
+      ],
+      [
+        "🧠 Ask yourself: What lessons about *designing for real learners* do the authors highlight?",
+        "Pay attention to terms like 'adapt', 'coherence', or 'strategy use'. These are ideas that connect across papers."
+      ],
+      [
+        "📈 The authors talk about *coherence analysis* as a research lens, not just a system feature. Ask: What kinds of student behavior would this help make visible?",
+        "You’re seeing how a method becomes a framework, a key Level 2 insight."
+      ],
+      [
+        "👥 There’s a shift toward supporting teachers, not just students. Look for hints of how the system’s analytics could be turned into classroom tools.",
+        "This is useful if you’re interested in applied or real-world educational tech."
+      ],
+      [
+        "💬 Optional but valuable: If a sentence makes you go 'huh, that’s smart', highlight it. End-of-paper insights often crystallize core themes better than the abstract did."
+      ],
+      [
+        "✅ Final note: This section wraps up the big arc of the paper, from design to problems to new thinking. You don’t need to track every plan, just get a sense of how this work might evolve or influence others."
+      ]
+    ]
+  }
+          }
+}

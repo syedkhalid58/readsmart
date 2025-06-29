@@ -1,0 +1,41 @@
+/* Toolbar hover effects */
+.pdf-container-wrap {
+  position: relative;
+}
+
+/* Custom hover states for document container */
+.document-container {
+  position: relative;
+}
+
+/* Make toolbar only visible when parent is hovered */
+.group:hover .group-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.group-toolbar {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Ensure the toolbar buttons are visible and properly sized */
+.toolbar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* Ensure the PDF doesn't get cut off on zoom */
+.react-pdf__Page {
+  overflow: visible !important;
+  margin-top: 40px;
+}
+
+/* Improve text layer rendering */
+.react-pdf__Page__textContent span {
+  opacity: 0.8;
+}

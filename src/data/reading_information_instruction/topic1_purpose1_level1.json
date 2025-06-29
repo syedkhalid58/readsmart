@@ -1,22 +1,123 @@
 {
-    "pdf_path":"/path",
-    "title":"Title",
-    "total_pages":24,
-    "sections":{
-        "title":{
-            "start_page":1,
-            "end_page":1,
-            "read_instructions_bullets":[["point1"]]
-        },
-        "introduction":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":[["point1","point2"],["point2"]]
-        },
-        "method":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":["point1","point2"]
-        }
-    }
+"pdf_path": "/paper1.pdf",
+"title": "Lessons Learned and Future Directions of MetaTutor: Leveraging Multichannel Data to Scaffold Self-Regulated Learning With an Intelligent Tutoring System",
+"total_pages": 23,
+"sections": {
+"Getting Started": {
+"start_page": 1,
+"end_page": 1,
+"read_instructions_bullets": [
+[
+"Welcome! You're about to begin your literature review journey. First, take a moment to read the title of the paper on page 1. Let the title guide your expectations, what do you think this paper might be about?"
+],
+[
+"Now look at the abstract. This is the short summary paragraph at the start of the paper. It tells you what the paper is about overall."
+],
+[
+"Highlight important keywords you see in the abstract like 'MetaTutor', 'self-regulated learning', 'multichannel data', or 'intelligent tutoring system'.",
+"These keywords help you quickly understand the paper's scope and are useful tags for your notes."
+],
+[
+"Write one short sentence, in your own words, describing what this paper is trying to do. Don’t worry about being perfect! This is your starting interpretation."
+],
+[
+"Open your note-taking or reference tool in the app, and create a new entry for this paper. Add the title, authors, year (2022), and a few tags like 'SRL', 'MetaTutor', and 'intelligent tutoring'."
+],
+[
+"Now, ask yourself: Why is this paper important? Based on the abstract, does it review past research, present new experiments, or offer future directions? Make a note of this."
+],
+[
+"The abstract might mention '10 years of research'. That’s significant, it means this paper is not a small study but a summary of many years of work. Highlight that."
+],
+[
+"Look at the last sentence of the abstract. It often tells you the most important outcomes or themes of the paper. Try to summarize that in your own words."
+],
+[
+"Once you've understood the paper’s goal, get curious! Jot down a question you have: What would you want to know more about as you read?"
+],
+[
+"You’ll see that this paper builds on a lot of previous research. Later, you'll want to track which earlier studies the authors mention. But don't worry about that yet—we'll guide you step by step as we go."
+]
+]
+},
+"Introduction": {
+"start_page": 2,
+"end_page": 3,
+"read_instructions_bullets": [
+[
+"Navigate to pages 2–3 and read to understand what problem the paper is trying to solve (e.g., students struggling with SRL).",
+"Find out what questions the paper asks (there are five important ones listed)."
+],
+[
+"Write notes in your own words explaining: the problem, the proposed solution (MetaTutor), and why this system is different from others.",
+"These will be important points in a literature review when comparing studies."
+]
+]
+},
+"System Design & Methods": {
+"start_page": 3,
+"end_page": 6,
+"read_instructions_bullets": [
+[
+"Go to pages 3–6 and understand what MetaTutor is and how it works: an intelligent tutoring system that uses agents to help students learn biology.",
+"Learn about the different agents (Pam, Gavin, Mary, Sam) and what they do."
+],
+[
+"Note how the study was done: What kind of data was collected (e.g., eye tracking, log files), what comparisons were made (adaptive scaffolding vs. control).",
+"Write down what the SRL palette is and how students use it."
+]
+]
+},
+"SRL Strategies and Findings": {
+"start_page": 7,
+"end_page": 9,
+"read_instructions_bullets": [
+[
+"On pages 7–9, identify key cognitive strategies (e.g., note-taking, summarizing) and metacognitive strategies (e.g., judgments of learning, feelings of knowing).",
+"Look for findings that show what strategies helped learning and how these varied by prior knowledge."
+],
+[
+"Write notes about at least two strategies and whether they were useful or not. Include author names and dates if mentioned (e.g., Trevors et al., 2014).",
+"Track studies you may want to cite later using the reference tool."
+]
+]
+},
+"Lessons Learned & Future Directions": {
+"start_page": 8,
+"end_page": 9,
+"read_instructions_bullets": [
+[
+"Read the sections on pages 8–9 to find problems or challenges the researchers faced (e.g., different data sources giving different results).",
+"Note future research suggestions (e.g., using virtual reality, improving data integration)."
+],
+[
+"List two lessons the authors learned and two directions they suggest for future research.",
+"These will help you spot gaps in the research that your future work could fill."
+]
+]
+},
+"Wrap-Up Tasks": {
+"start_page": 10,
+"end_page": 10,
+"read_instructions_bullets": [
+[
+"After finishing all sections (especially pages 7–9), write a short paragraph answering: What did I learn about MetaTutor's impact on student learning strategies?",
+"Look over your notes to see patterns in how different types of students (e.g., high vs. low prior knowledge) behaved."
+],
+[
+"Sort your notes into themes (e.g., tools for metacognition, goal-setting support).",
+"If you later compare this to another paper, look for similarities and differences in tools, methods, and findings."
+],
+[
+"Return to Google Scholar and search some of the author names from the reference list (e.g., Azevedo, Taub).",
+"Identify what other topics or systems they have worked on to expand your awareness of the research area."
+],
+[
+"Use the AI link in your app to summarize your notes or ask: 'What are the key takeaways from this paper?' or 'Compare this paper to others on SRL.'",
+"This helps deepen your synthesis and prepares you for writing or discussions."
+]
+]
 }
+}
+}
+

@@ -1,0 +1,100 @@
+/* Homepage styling */
+.homepage-container {
+  background-color: #FFFCF8;
+  min-height: 100vh;
+}
+
+.card-container {
+  position: relative;
+  overflow: visible;
+}
+
+/* Style the dropdown arrow */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Improved focus styles */
+select:focus, button:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Style for disabled buttons */
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Hover effect for buttons */
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Transition for smoother interactions */
+button, select {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Level selection buttons */
+.level-button {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.level-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.level-container {
+  transition: all 0.3s ease;
+}
+
+.level-container:hover {
+  transform: translateX(5px);
+}
+
+/* Animation for the cartoon image */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Coming soon indicator */
+.coming-soon::after {
+  content: "Coming Soon";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(96, 30, 30, 0.8);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+/* Make Expert level have a pinkish hue */
+.coming-soon {
+  background-color: rgba(255, 240, 240, 0.9) !important;
+}

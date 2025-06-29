@@ -1,0 +1,248 @@
+/* PDF Text Layer Styling for Text Selection */
+
+/* Ensure the page container allows text selection */
+.react-pdf__Page {
+  position: relative;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  background: white !important;
+}
+
+/* Text layer - minimal styling to avoid interference */
+.react-pdf__Page__textContent {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  overflow: hidden !important;
+  opacity: 0.25 !important;
+  line-height: 1.0 !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  pointer-events: auto !important;
+  z-index: 10 !important;
+  cursor: text !important;
+  background: transparent !important;
+}
+
+/* Individual text spans */
+.react-pdf__Page__textContent span {
+  position: absolute !important;
+  white-space: nowrap !important;
+  color: transparent !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+/* Selection styling */
+.react-pdf__Page__textContent ::selection {
+  background: rgba(74, 144, 226, 0.3) !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+.react-pdf__Page__textContent ::-moz-selection {
+  background: rgba(74, 144, 226, 0.3) !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+/* Copy button styling */
+.copy-text-button {
+  position: fixed;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.copy-text-button:hover {
+  background: #357abd;
+}
+
+/* Ensure the page container allows text selection */
+.react-pdf__Page {
+  position: relative;
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+/* Text layer - minimal styling to avoid interference */
+.react-pdf__Page__textContent {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  overflow: hidden !important;
+  opacity: 0.25 !important;
+  line-height: 1.0 !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  pointer-events: auto !important;
+  z-index: 10 !important;
+  cursor: text !important;
+  background: transparent !important;
+}
+
+/* Individual text spans */
+.react-pdf__Page__textContent span {
+  position: absolute !important;
+  white-space: nowrap !important;
+  color: transparent !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+/* Selection styling */
+.react-pdf__Page__textContent ::selection {
+  background: rgba(74, 144, 226, 0.3);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.react-pdf__Page__textContent ::-moz-selection {
+  background: rgba(74, 144, 226, 0.3);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* Ensure proper scaling and alignment */
+.react-pdf__Page__canvas {
+  position: relative;
+  z-index: 1 !important;
+}
+
+.react-pdf__Page__annotations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+/* Fix text layer alignment issues */
+.react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ensure text selection works properly at different zoom levels */
+.react-pdf__Page__textContent[data-main-rotation="0"] {
+  transform: none;
+}
+
+.react-pdf__Page__textContent[data-main-rotation="90"] {
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+
+.react-pdf__Page__textContent[data-main-rotation="180"] {
+  transform: rotate(180deg);
+  transform-origin: center;
+}
+
+.react-pdf__Page__textContent[data-main-rotation="270"] {
+  transform: rotate(270deg);
+  transform-origin: top left;
+}
+
+/* Hover effect to show selectable areas */
+.react-pdf__Page:hover .react-pdf__Page__textContent {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Selection feedback */
+.pdf-selecting {
+  cursor: text;
+}
+
+.pdf-selecting .react-pdf__Page__textContent {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Copy button styling */
+.copy-text-button {
+  position: absolute;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.copy-text-button:hover {
+  background: #4338ca;
+}
+
+/* Text selection highlight effect */
+.text-selected-overlay {
+  position: absolute;
+  background: rgba(255, 235, 59, 0.3);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Ensure PDF container properly handles zoom */
+.react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  transform-origin: top center;
+}
+
+.react-pdf__Page {
+  position: relative;
+  margin: 20px auto;
+  min-width: fit-content;
+  height: auto !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 4px;
+}
+
+/* Prevent document container from shrinking on zoom */
+.document-container {
+  min-height: 100%;
+  padding: 20px 20px 100px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Ensure the PDF container doesn't shrink */
+.pdf-container {
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 30px; /* Add padding on top to prevent cutoff */
+  transform-origin: top center; /* Ensures zoom happens from the top center */
+}
+
+/* Additional highlight styling */

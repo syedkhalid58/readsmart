@@ -1,0 +1,18 @@
+{
+  "pdf_path": "/paper1.pdf",
+  "title": "Test Bold Rendering",
+  "total_pages": 23,
+  "sections": {
+    "Test Section": {
+      "start_page": 1,
+      "end_page": 1,
+      "read_instructions_bullets": [
+        [
+          "This is regular text with **bold text** inside it.",
+          "Here is another example with **multiple bold** text **segments**.",
+          "This is a test to ensure the **bold formatting works correctly**."
+        ]
+      ]
+    }
+  }
+}

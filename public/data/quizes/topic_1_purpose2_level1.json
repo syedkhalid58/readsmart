@@ -1,0 +1,80 @@
+[
+  {
+    "question": "What is MetaTutor primarily designed to support?",
+    "options": [
+      "Learning programming through virtual simulations",
+      "Improving memory through repetition",
+      "Helping students explore science content while practicing how to manage their learning",
+      "Assessing students' biology knowledge through exams"
+    ],
+    "correctIndex": 2,
+    "reason": "MetaTutor is designed to support students' self-regulated learning while they study the human circulatory system.",
+    "skill_name": "System Purpose",
+    "hint": "See the 'Getting Started' and 'Introduction' sections, especially page 2 where the system's goal is introduced."
+  },
+  {
+    "question": "Which phrase best describes 'multimodal data' as used in the MetaTutor system?",
+    "options": [
+      "Switching between text and video lessons",
+      "Tracking different types of data such as eye movements, facial expressions, and quizzes",
+      "Allowing multiple users to learn at the same time",
+      "Using both text and images to explain a concept"
+    ],
+    "correctIndex": 1,
+    "reason": "Multimodal data in MetaTutor refers to the use of various tools like eye tracking, facial expressions, and quizzes to monitor learning.",
+    "skill_name": "Understanding Key Terms",
+    "hint": "Check the 'System Design & Methods' section (pages 3–6) for examples of data collection tools."
+  },
+  {
+    "question": "What is the role of Pam the Planner in the MetaTutor system?",
+    "options": [
+      "Assists with note-taking and drawing conclusions",
+      "Provides quiz feedback and tracks test results",
+      "Helps set learning goals and activate prior knowledge",
+      "Corrects students’ mistakes during quizzes"
+    ],
+    "correctIndex": 2,
+    "reason": "Pam guides students in setting sub-goals and helps activate prior knowledge for better learning outcomes.",
+    "skill_name": "Pedagogical Agents",
+    "hint": "See the 'System Design & Methods' section (pages 3–6), which describes the different pedagogical agents."
+  },
+  {
+    "question": "Which learning strategy was studied and found to sometimes be less helpful for low prior knowledge learners?",
+    "options": [
+      "Time estimation",
+      "Note-taking",
+      "Mind mapping",
+      "Drawing diagrams"
+    ],
+    "correctIndex": 1,
+    "reason": "Low prior knowledge students often took shallow notes, copying content verbatim rather than creating deep summaries.",
+    "skill_name": "Cognitive Strategies",
+    "hint": "See the 'SRL Strategies and Findings' section (pages 7–9), especially the part about note-taking behaviors."
+  },
+  {
+    "question": "What is one benefit of adaptive scaffolding in MetaTutor compared to no scaffolding?",
+    "options": [
+      "It removes distractions from the interface",
+      "It gives learners fewer tasks to complete",
+      "It prompts learners to use strategies and gives them feedback",
+      "It limits how long learners can stay on a topic"
+    ],
+    "correctIndex": 2,
+    "reason": "In adaptive scaffolding, pedagogical agents help students by prompting learning strategies and offering feedback.",
+    "skill_name": "Experimental Conditions",
+    "hint": "Refer to the 'System Design & Methods' section (pages 3–6) for a comparison of scaffolding vs. no scaffolding conditions."
+  },
+  {
+    "question": "What did researchers observe about students with high prior knowledge when using MetaTutor?",
+    "options": [
+      "They ignored most of the system's suggestions",
+      "They used learning strategies like summarizing and goal-setting more often",
+      "They completed the session faster but learned less",
+      "They were less engaged than students with low prior knowledge"
+    ],
+    "correctIndex": 1,
+    "reason": "High prior knowledge students made more effective use of strategies like summarizing and setting goals.",
+    "skill_name": "Learner Differences",
+    "hint": "Check the 'SRL Strategies and Findings' section (pages 7–9) for details about learner differences in strategy use."
+  }
+]
