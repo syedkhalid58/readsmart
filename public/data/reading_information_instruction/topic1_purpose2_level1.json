@@ -1,22 +1,90 @@
 {
-    "pdf_path":"/path",
-    "title":"Title",
-    "total_pages":24,
+    "pdf_path":"/paper1.pdf",
+    "title":"Lessons Learned and Future Directions of MetaTutor: Leveraging Multichannel Data to Scaffold Self-Regulated Learning With an Intelligent Tutoring System",
+    "total_pages":23,
     "sections":{
         "title":{
             "start_page":1,
             "end_page":1,
-            "read_instructions_bullets":[["point1"]]
+            "read_instructions_bullets": [
+                ["Read the title and focus on the terms 'MetaTutor' and 'Self-Regulated Learning' to understand that this paper is about a system designed to help students learn independently.",
+                "Note the phrase 'Multichannel Data'—it hints that the system uses different types of information (like eye tracking or log files) to help students learn."],
+                ["Look at the author list and publication date (June 2022) to recognize this is a recent study by a team of experts in learning technologies."]
+            ]
         },
         "introduction":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":[["point1","point2"],["point2"]]
+            "start_page":2,
+            "end_page":3,
+            "read_instructions_bullets":[
+                [
+                    "Read the first paragraph on page 2 to grasp what self-regulated learning (SRL) means—it’s about how students manage their own learning, like planning and checking their progress.",
+                    "Look for the explanation of MetaTutor as a tool to help students learn about the human circulatory system while practicing SRL skills."
+                ],
+                [
+                    "Find the mention of Winne and Hadwin’s SRL model (page 2) to understand the four phases of learning: understanding the task, setting goals, using strategies, and adapting.",
+                    "Identify the main goal of the paper: to summarize 10 years of research on how MetaTutor helps students learn biology and improve SRL."
+                ],
+                [
+                    "Note how MetaTutor uses pedagogical agents (PAs) to guide students, like virtual tutors giving prompts or feedback.",
+                    "Skim the last paragraph of the introduction (page 2) to see the five key research questions about how scaffolding, prior knowledge, and data impact learning."
+                ]
+            ]
         },
         "method":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":["point1","point2"]
+            "start_page":3,
+            "end_page":6,
+            "read_instructions_bullets":[
+                [
+                    "Focus on the section about MetaTutor’s design (page 3) to understand it’s a hypermedia system with text, images, and quizzes about the circulatory system.",
+                    "Look at Figure 1 (page 4) to see the MetaTutor interface, especially the SRL palette where students choose actions like note-taking or judging their understanding."
+                ],
+                [
+                    "Read about the four pedagogical agents (Gavin, Pam, Mary, Sam) on page 5–6 to learn how each helps with a specific part of learning (e.g., Pam helps with goal-setting).",
+                    "Pay attention to the two experimental conditions (page 3): adaptive scaffolding (with prompts and feedback) vs. no scaffolding, to see how they affect learning."
+                ]
+            ]
+        },
+        "cognitive_strategies": {
+            "start_page": 7,
+            "end_page": 8,
+            "read_instructions_bullets": [
+                [
+                    "Read about cognitive strategies (page 7) to understand how students process information, like summarizing or making hypotheses about the circulatory system.",
+                    "Focus on the note-taking section (page 7) to see how students with high prior knowledge took better notes than those with low knowledge."
+                ],
+                [
+                    "Look at the findings from Taub and Azevedo (page 8) to learn how eye-tracking showed high-knowledge students focused more on text and note-taking areas.",
+                    "Note the goal-setting section (page 8) to understand how students worked with Pam the Planner to set better learning goals, leading to better outcomes."
+                ]
+            ]
+        },
+        "metacognition": {
+            "start_page": 9,
+            "end_page": 9,
+            "read_instructions_bullets": [
+                [
+                "Read the metacognition section (page 9) to understand how students monitor their learning, like judging if they understand the content (JOLs) or if it’s relevant (CEs).",
+                "Focus on the SRL palette actions (page 9) to see how students can self-initiate judgments like JOLs or FOKs to check their progress."
+                ],
+                [
+                    "Look at the findings about high vs. low prior knowledge (page 9) to learn that high-knowledge students used more JOLs and monitored progress better.",
+                    "Note how adaptive scaffolding (page 9) increased students’ use of metacognitive processes compared to the no-scaffolding condition."
+                ]
+            ]
+        },
+        "lessons_learned": {
+            "start_page": 8,
+            "end_page": 8,
+            "read_instructions_bullets": [
+                [
+                    "Read the 'Lessons Learned and Future Directions' (page 8) to see how MetaTutor’s findings suggest virtual agents can act like study partners for students.",
+                    "Note the challenge of conflicting results (page 8) to understand that different methods (like eye-tracking vs. log files) can show different patterns in note-taking."
+                ],
+                [    
+                    "Look for the mention of multimodal learning analytics (MLA) (page 8) to learn how combining data like eye-tracking and log files can give a fuller picture of learning.",
+                    "Skim the future directions (page 8) to see how new technologies like virtual reality might improve MetaTutor’s ability to support SRL."
+                ]
+            ]
         }
     }
 }

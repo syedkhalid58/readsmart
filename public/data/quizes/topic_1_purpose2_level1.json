@@ -1,0 +1,82 @@
+const dummyQuizData = [
+  {
+    question: "What is the main purpose of the MetaTutor system?",
+    options: [
+      "To teach students programming skills",
+      "To help students learn about the human circulatory system while practicing self-regulated learning",
+      "To provide automated grading for biology exams",
+      "To simulate virtual reality environments for learning"
+    ],
+    correctIndex: 2,
+    reason: "MetaTutor is designed to teach students about the human circulatory system while scaffolding their self-regulated learning (SRL) skills.",
+    skill_name: "System Purpose",
+    hint: "See page 2, first paragraph of the Introduction, for MetaTutor’s focus on the circulatory system and SRL."
+  },
+  {
+    question: "What theoretical model guides the design of MetaTutor?",
+    options: [
+      "Winne and Hadwin’s Information Processing Theory of SRL",
+      "Behaviorist learning theory",
+      "Social learning theory",
+      "Constructivist theory of motivation"
+    ],
+    correctIndex: 1,
+    reason: "MetaTutor’s design is based on Winne and Hadwin’s Information Processing Theory (IPT) of SRL, which outlines four cyclical phases of learning.",
+    skill_name: "Theoretical Frameworks",
+    hint: "Page 2, under Introduction, mentions Winne and Hadwin’s SRL model."
+  },
+  {
+    question: "What role does Pam the Planner play in MetaTutor?",
+    options: [
+      "Helps students navigate the system interface",
+      "Provides feedback on quiz performance",
+      "Guides students in setting appropriate sub-goals",
+      "Encourages students to summarize content"
+    ],
+    correctIndex: 3,
+    reason: "Pam the Planner guides students in setting sub-goals by activating prior knowledge and coordinating learning objectives.",
+    skill_name: "Pedagogical Agents",
+    hint: "Page 6 describes the roles of the four pedagogical agents, including Pam the Planner."
+  },
+  {
+    question: "How does MetaTutor’s adaptive scaffolding condition differ from the no-scaffolding condition?",
+    options: [
+      "It provides virtual reality simulations",
+      "It removes the SRL palette from the interface",
+      "It limits the time students can spend on each page",
+      "It prompts students to use learning strategies and gives feedback"
+    ],
+    correctIndex: 4,
+    reason: "In the adaptive scaffolding condition, pedagogical agents prompt students to use learning strategies and provide feedback, unlike the no-scaffolding condition.",
+    skill_name: "Experimental Conditions",
+    hint: "Page 3 explains the two experimental conditions: adaptive scaffolding vs. no scaffolding."
+  },
+  {
+    question: "What is one way MetaTutor collects data about students’ learning processes?",
+    options: [
+      "By tracking eye movements with an eye tracker",
+      "By recording students’ spoken answers",
+      "By analyzing students’ handwritten notes",
+      "By monitoring students’ keyboard typing speed"
+    ],
+    correctIndex: 1,
+    reason: "MetaTutor uses multimodal data, including eye tracking, to capture students’ learning processes like attention to content.",
+    skill_name: "Data Collection Methods",
+    hint: "Page 3 mentions eye tracking as part of the multimodal data collected."
+  },
+  {
+    question: "What did research find about note-taking in MetaTutor for students with low prior knowledge?",
+    options: [
+      "They took fewer notes than high prior knowledge students",
+      "They spent more time on note-taking, often copying content verbatim",
+      "They used note-taking to create deep connections with content",
+      "They avoided note-taking entirely"
+    ],
+    correctIndex: 2,
+    reason: "Students with low prior knowledge spent more time on note-taking, often producing shallow, verbatim copies that were less effective for learning.",
+    skill_name: "Cognitive Strategies",
+    hint: "Page 7, under Note-Taking, discusses findings from Trevors et al. (2014) about note-taking behaviors."
+  }
+];
+
+export default dummyQuizData;

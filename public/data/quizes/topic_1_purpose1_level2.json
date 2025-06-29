@@ -1,0 +1,82 @@
+const dummyQuizData = [
+  {
+    question: "What is the primary research focus of MetaTutor as outlined in the paper?",
+    options: [
+      "Developing virtual reality simulations for biology",
+      "Enhancing self-regulated learning while studying the circulatory system",
+      "Automating assessment of student performance",
+      "Teaching programming through intelligent tutoring"
+    ],
+    correctIndex: 2,
+    reason: "MetaTutor focuses on enhancing self-regulated learning (SRL) while students learn about the human circulatory system, a key contribution for SRL literature.",
+    skill_name: "Research Focus",
+    hint: "Page 2, first paragraph of the Introduction, highlights MetaTutor’s focus on SRL and the circulatory system."
+  },
+  {
+    question: "Which theoretical model underpins MetaTutor’s approach to SRL?",
+    options: [
+      "Winne and Hadwin’s Information Processing Theory of SRL",
+      "Bandura’s Social Cognitive Theory",
+      "Skinner’s Behaviorist Theory",
+      "Vygotsky’s Sociocultural Theory"
+    ],
+    correctIndex: 1,
+    reason: "MetaTutor is grounded in Winne and Hadwin’s Information Processing Theory of SRL, which provides a framework for its four-phase learning cycle, relevant for SRL literature reviews.",
+    skill_name: "Theoretical Underpinnings",
+    hint: "Page 2, under Introduction, references Winne and Hadwin’s SRL model."
+  },
+  {
+    question: "How does the pedagogical agent Mary the Monitor contribute to MetaTutor?",
+    options: [
+      "She designs the system’s hypermedia content",
+      "She grades quizzes automatically",
+      "She prompts students to monitor their learning progress",
+      "She restricts access to the SRL palette"
+    ],
+    correctIndex: 3,
+    reason: "Mary the Monitor prompts students to monitor their learning progress through metacognitive judgments, a feature to compare with other tutoring systems in a literature review.",
+    skill_name: "Pedagogical Agent Roles",
+    hint: "Page 6 describes the roles of the four pedagogical agents, including Mary the Monitor."
+  },
+  {
+    question: "What distinguishes MetaTutor’s adaptive scaffolding condition in its experimental design?",
+    options: [
+      "It limits student interaction with content",
+      "It removes access to multimodal data",
+      "It uses pedagogical agents to prompt and provide feedback",
+      "It focuses only on prior knowledge assessment"
+    ],
+    correctIndex: 3,
+    reason: "The adaptive scaffolding condition uses pedagogical agents to prompt students and provide feedback, a methodological feature to discuss in SRL system comparisons.",
+    skill_name: "Experimental Methodology",
+    hint: "Page 3 outlines the adaptive scaffolding vs. no-scaffolding conditions."
+  },
+  {
+    question: "What role does multimodal data play in MetaTutor’s research?",
+    options: [
+      "It records students’ verbal explanations",
+      "It combines sources like eye tracking and log files to analyze learning",
+      "It tracks students’ physical movements",
+      "It measures typing speed during note-taking"
+    ],
+    correctIndex: 2,
+    reason: "MetaTutor uses multimodal data, such as eye tracking and log files, to analyze learning processes, a significant contribution to data-driven SRL research.",
+    skill_name: "Data Analysis",
+    hint: "Page 3 discusses multimodal data, including eye tracking and log files."
+  },
+  {
+    question: "What did the paper find about metacognitive judgments in students with high prior knowledge?",
+    options: [
+      "They used more effective judgments of learning (JOLs)",
+      "They avoided using metacognitive judgments",
+      "They performed worse than low prior knowledge students",
+      "They relied solely on pedagogical agent feedback"
+    ],
+    correctIndex: 1,
+    reason: "Students with high prior knowledge used more effective metacognitive judgments like JOLs, a finding to compare with other SRL studies in a literature review.",
+    skill_name: "Metacognitive Findings",
+    hint: "Page 9, under Metacognition, discusses findings on metacognitive judgments."
+  }
+];
+
+export default dummyQuizData;

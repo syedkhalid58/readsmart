@@ -1,0 +1,82 @@
+const dummyQuizData = [
+  {
+    question: "What is the primary focus of the MetaTutor system as described in the paper?",
+    options: [
+      "Teaching students advanced programming techniques",
+      "Supporting self-regulated learning while studying the circulatory system",
+      "Automating student assessments for biology courses",
+      "Providing virtual reality-based learning experiences"
+    ],
+    correctIndex: 2,
+    reason: "MetaTutor focuses on scaffolding self-regulated learning (SRL) while students learn about the human circulatory system, a key point for literature reviews on SRL systems.",
+    skill_name: "System Objective",
+    hint: "Page 2, first paragraph of the Introduction, outlines MetaTutor’s focus on SRL and the circulatory system."
+  },
+  {
+    question: "Which theoretical framework is central to MetaTutor’s design?",
+    options: [
+      "Cognitive behavioral theory",
+      "Social cognitive theory",
+      "Winne and Hadwin’s SRL model",
+      "Experiential learning theory"
+    ],
+    correctIndex: 3,
+    reason: "MetaTutor is grounded in Winne and Hadwin’s SRL model, which describes four phases of self-regulated learning, relevant for situating the paper in SRL literature.",
+    skill_name: "Theoretical Foundations",
+    hint: "See page 2, Introduction, for the mention of Winne and Hadwin’s SRL model."
+  },
+  {
+    question: "What is the role of Gavin the Guide in MetaTutor?",
+    options: [
+      "Assists with summarizing content",
+      "Monitors students’ progress and prompts task understanding",
+      "Sets quiz questions for students",
+      "Designs the hypermedia interface"
+    ],
+    correctIndex: 2,
+    reason: "Gavin the Guide helps students understand tasks and monitors their progress, a feature to highlight when comparing MetaTutor to other systems in a literature review.",
+    skill_name: "Pedagogical Agent Functions",
+    hint: "Page 6 details the roles of the pedagogical agents, including Gavin the Guide."
+  },
+  {
+    question: "What distinguishes the adaptive scaffolding condition in MetaTutor’s experiments?",
+    options: [
+      "It uses pedagogical agents to provide prompts and feedback",
+      "It restricts access to the SRL palette",
+      "It eliminates the use of multimodal data",
+      "It focuses solely on quiz performance"
+    ],
+    correctIndex: 1,
+    reason: "The adaptive scaffolding condition involves pedagogical agents providing prompts and feedback to support SRL, a key methodological aspect for literature reviews.",
+    skill_name: "Experimental Design",
+    hint: "Page 3 describes the adaptive scaffolding vs. no-scaffolding conditions."
+  },
+  {
+    question: "How does MetaTutor use multimodal data to study learning processes?",
+    options: [
+      "By analyzing students’ written essays",
+      "By recording students’ verbal discussions",
+      "By combining data like eye tracking and log files",
+      "By tracking students’ mouse click speed"
+    ],
+    correctIndex: 3,
+    reason: "MetaTutor collects multimodal data, such as eye tracking and log files, to analyze learning processes, a critical point for discussing data-driven SRL research in your review.",
+    skill_name: "Data Analysis Methods",
+    hint: "Page 3 mentions multimodal data, including eye tracking and log files."
+  },
+  {
+    question: "What did the paper find about students’ metacognitive judgments in MetaTutor?",
+    options: [
+      "Low prior knowledge students used more judgments of learning (JOLs)",
+      "Adaptive scaffolding had no impact on metacognitive judgments",
+      "Metacognitive judgments were unrelated to learning outcomes",
+      "High prior knowledge students made more effective metacognitive judgments"
+    ],
+    correctIndex: 4,
+    reason: "High prior knowledge students used more effective metacognitive judgments (e.g., JOLs), a finding to compare with other SRL studies in your literature review.",
+    skill_name: "Metacognitive Processes",
+    hint: "Page 9, under Metacognition, discusses findings about metacognitive judgments and prior knowledge."
+  }
+];
+
+export default dummyQuizData;

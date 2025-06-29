@@ -1,5 +1,6 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useContext } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { LevelProgressContext } from "./LevelProgressContext";
 
 interface QuestionData {
     question: string;
@@ -25,11 +26,39 @@ export default function QuizResults({
     onRetake,
 }: QuizResultsProps) {
     const navigate = useNavigate();
+    const location = useLocation();
+    const { state: levelProgress, dispatch } = useContext(LevelProgressContext);
+
+    // Parse query parameters to get topic, goal, and level
+    const searchParams = new URLSearchParams(location.search);
+    const topic = searchParams.get('topic') || 'srl';
+    const purpose = searchParams.get('goal') || '';
+    const level = searchParams.get('level') || '1';
 
     const correctCount = answers.filter(
         (a, i) => a === quizData[i].correctIndex
     ).length;
     const scorePercent = Math.round((correctCount / quizData.length) * 100);
+    
+    // Define passing score threshold
+    const passingScore = 70;
+    const passed = scorePercent >= passingScore;
+    
+    // Check if we need to unlock the next level
+    const shouldUnlockLevel2 = passed && level === '1' && !levelProgress[topic]?.[purpose]?.level2Unlocked;
+    
+    // Effect to update progress when quiz is completed with a passing score
+    React.useEffect(() => {
+        if (passed) {
+            if (level === '1') {
+                // Mark level 1 as completed and unlock level 2
+                dispatch({ type: 'COMPLETE_LEVEL_1', topic, purpose });
+            } else if (level === '2') {
+                // Mark level 2 as completed
+                dispatch({ type: 'COMPLETE_LEVEL_2', topic, purpose });
+            }
+        }
+    }, [passed, level, topic, purpose, dispatch]);
 
     const masteredSkills = new Set<string>();
     const missedSkills = new Set<string>();
@@ -97,8 +126,22 @@ export default function QuizResults({
                             >
                                 RETAKE
                             </button>
-                            <button className="bg-[#a51515] hover:bg-red-800 text-white px-6 py-2 rounded-xl transition">
-                                NEXT LESSON
+                            {passed && level === '1' && (
+                                <button 
+                                    onClick={() => {
+                                        const url = `/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(purpose)}&level=2`;
+                                        navigate(url);
+                                    }}
+                                    className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-xl transition"
+                                >
+                                    PROCEED TO LEVEL 2
+                                </button>
+                            )}
+                            <button 
+                                onClick={() => navigate("/")}
+                                className="bg-[#a51515] hover:bg-red-800 text-white px-6 py-2 rounded-xl transition"
+                            >
+                                HOME
                             </button>
                         </div>
                         <div className="mt-10 space-y-4 w-full ">

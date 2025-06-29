@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        #pdf-container {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ccc;
+            overflow: auto;
+        }
+        .page {
+            position: relative;
+            margin: 10px auto;
+            border: 1px solid #000;
+            /* No height or overflow here */
+        }
+        .textLayer {
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            /* Removed overflow: hidden; */
+            opacity: 0.2;
+            line-height: 1.0;
+            user-select: text;
+            pointer-events: auto;
+        }
+        .textLayer span {
+            color: transparent;
+            position: absolute;
+            white-space: nowrap;
+            cursor: text;
+            transform-origin: 0% 0%;
+            user-select: text;
+            pointer-events: auto;
+        }
+        .textLayer span::selection {
+            color: #222 !important;
+            background: #fff59d !important;
+        }
+        .textLayer span::-moz-selection {
+            color: #222 !important;
+            background: #fff59d !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>PDF Text Selection Test</h1>
+    <div id="pdf-container"></div>
+    
+    <script>
+        // Configure PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        
+        // Load and render PDF
+        async function loadPDF() {
+            try {
+                const pdf = await pdfjsLib.getDocument('/A General Multi-method Approach to Data-Driven Redesign of Tutoring System.pdf').promise;
+                console.log('PDF loaded successfully!', pdf);
+                
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 1.5 });
+                
+                // Create canvas
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+                
+                // Create page container
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'page';
+                pageDiv.style.width = viewport.width + 'px';
+                pageDiv.style.height = viewport.height + 'px';
+                
+                pageDiv.appendChild(canvas);
+                
+                // Render page
+                await page.render({
+                    canvasContext: context,
+                    viewport: viewport
+                }).promise;
+                
+                // Get text content
+                const textContent = await page.getTextContent();
+                console.log('Text content:', textContent);
+                
+                // Create text layer
+                const textLayerDiv = document.createElement('div');
+                textLayerDiv.className = 'textLayer';
+                textLayerDiv.style.width = viewport.width + 'px';
+                textLayerDiv.style.height = viewport.height + 'px';
+                
+                // Render text layer
+                pdfjsLib.renderTextLayer({
+                    textContent: textContent,
+                    container: textLayerDiv,
+                    viewport: viewport,
+                    textDivs: []
+                });
+                
+                pageDiv.appendChild(textLayerDiv);
+                document.getElementById('pdf-container').appendChild(pageDiv);
+                
+            } catch (error) {
+                console.error('Error loading PDF:', error);
+            }
+        }
+        
+        loadPDF();
+    </script>
+</body>
+</html>

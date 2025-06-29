@@ -1,22 +1,94 @@
 {
-    "pdf_path":"/path",
-    "title":"Title",
-    "total_pages":24,
-    "sections":{
-        "title":{
-            "start_page":1,
-            "end_page":1,
-            "read_instructions_bullets":[["point1"]]
+    "pdf_path": "/paper2.pdf",
+    "title": "From Design to Implementation to Practice a Learning by Teaching System: Betty's Brain",
+    "total_pages": 15,
+    "sections": {
+        "title": {
+            "start_page": 1,
+            "end_page": 1,
+            "read_instructions_bullets": [
+                [
+                "Examine the title to identify the focus on Betty's Brain, a system using the learning-by-teaching paradigm, to position it within educational technology literature.",
+                "Highlight keywords like 'Learning by Teaching' and 'Betty's Brain' to note the paper’s emphasis on student-driven pedagogy, relevant for reviewing SRL systems."
+                ],
+                [
+                "Note the phrase 'From Design to Implementation to Practice' to anticipate a comprehensive review of the system’s evolution, ideal for contextualizing in a literature review."
+                ]
+            ]
         },
-        "introduction":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":[["point1","point2"],["point2"]]
+        "introduction": {
+            "start_page": 1,
+            "end_page": 2,
+            "read_instructions_bullets": [
+                [
+                    "Read the first paragraph on page 1 to understand the research problem: how to foster active and independent science learning through teaching a virtual agent.",
+                    "Identify the research gap on page 1: limited understanding of how learning-by-teaching systems support complex tasks like causal modeling, key for your literature review."
+                ],
+                [
+                    "Locate the objectives on pages 1–2, which include reviewing a decade of Betty’s Brain research and addressing student challenges, to frame the paper’s scope in your review.",
+                    "Note the main contribution on page 1: a synthesis of Betty’s Brain’s development and classroom findings, useful for comparing with other SRL systems in your review."
+                ],
+                [
+                    "Analyze how Betty’s Brain differs from prior work (page 2) by requiring students to explicitly teach a virtual agent, a unique approach to discuss in your literature review.",
+                    "Review the structure outlined on page 2 to organize your review, noting sections on the original system, classroom studies, redesign, and future research directions."
+                ]
+            ]
         },
-        "method":{
-            "start_page":1,
-            "end_page":4,
-            "read_instructions_bullets":["point1","point2"]
+        "method": {
+            "start_page": 2,
+            "end_page": 6,
+            "read_instructions_bullets": [
+                [
+                    "Study the methodology on pages 2–3 to understand Betty’s Brain’s design, where students create causal maps to teach science topics, for comparison with other intelligent tutoring systems.",
+                    "Analyze Figure 1 (page 4) to evaluate the interface’s role in facilitating student interaction with causal maps and pedagogical agents, a point to highlight in your review."
+                ],
+                [
+                    "Identify key technical contributions (pages 2–3): the use of pedagogical agents (Betty and Mr. Davis) for feedback, to contrast with other systems’ scaffolding methods.",
+                    "Examine the classroom study setup (page 5) and evaluation metrics, like learning gains and map accuracy, to assess methodological rigor for your literature review."
+                ]
+            ]
+        },
+        "redesigned_system": {
+            "start_page": 6,
+            "end_page": 8,
+            "read_instructions_bullets": [
+                [
+                    "Read the redesigned system section (page 6) to contextualize Betty’s Brain as an open-ended learning environment (OELE), relevant for discussing learner-centered systems in your review.",
+                    "Study Figure 2 (page 7) to analyze the hierarchical task model, which categorizes tasks like information seeking and solution assessment, for comparison with other OELE frameworks."
+                ],
+                [
+                    "Evaluate the redesigned quiz interface (page 8, Figure 3) to understand how it enhances error detection, a feature to compare with other systems’ feedback mechanisms.",
+                    "Explore coherence analysis (CA) on page 8 to note its role in tracking student behaviors, a methodological advancement to discuss in your literature review."
+                ]
+            ]
+        },
+        "coherence_analysis": {
+            "start_page": 8,
+            "end_page": 10,
+            "read_instructions_bullets": [
+                [
+                    "Analyze the coherence analysis (CA) section (pages 8–9) to understand how it measures student problem-solving through metrics like supported edits, for methodological insights in your review.",
+                    "Review Table 1 (page 10) to compare behavior profiles (e.g., ‘Engaged Efficient’ vs. ‘Confused Guessers’) and their implications for SRL research in your literature review."
+                ],
+                [
+                    "Focus on CA findings (page 10) that link metrics to learning gains, to evaluate the paper’s contribution to data-driven educational research.",
+                    "Consider the challenges of Cluster 3 and 4 students (page 10) to discuss limitations and gaps in scaffolding strategies for your review."
+                ]
+            ]
+        },
+        "reflections_future_directions": {
+            "start_page": 11,
+            "end_page": 12,
+            "read_instructions_bullets": [
+                [
+                    "Read the reflections (page 11) to synthesize how Betty’s Brain advances independent learning, a key point for your review’s discussion of learning-by-teaching systems.",
+                    "Note the limitation (page 11) that 77% of feedback was ignored, to address challenges in scaffolding effectiveness when comparing to other systems."
+                ],
+                [
+                    "Examine future directions (page 12), such as integrating CA with sequence mining and affect detectors, to identify research gaps for your literature review.",
+                    "Highlight the application of science models to real-world problems (page 12), like carbon footprint reduction, to discuss practical implications in your review."
+                ]
+            ]
         }
     }
 }

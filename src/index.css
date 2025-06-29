@@ -16,6 +16,52 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Custom Scrollbar Styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #a51515;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8b1010;
+}
+
+/* Hide scrollbar by default but show on hover */
+.hide-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hide-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hide-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.hide-scrollbar:hover {
+  scrollbar-color: #a51515 #f1f1f1;
+}
+
+.hide-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: #a51515;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
