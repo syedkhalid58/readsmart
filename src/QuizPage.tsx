@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./QuizPage.css"
 import QuizResults from "./QuizResults";
+import cartoonBoy from './assets/image1.png';
 
 interface QuestionData {
   question: string;
@@ -74,49 +75,104 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
 
 
   return (
-    <div className="w-full flex h-screen font-sans">
-      {/* Sidebar */}
-      <aside className="w-[30%] shrink-0 bg-[#a51515] text-white flex flex-col justify-between p-10 Quiz_side_bar">
-        <div>
-          <div className="mb-6">
-            {/* Logo - updated with new image */}
-            <div className="flex items-center mb-1">
-              <img src="/Group 27.png" alt="ReadSmart Logo" className="h-8 mr-1" />
-            </div>
-          </div>
-          <div>
-            <h2 className="font-bold mb-2 text-lg">Quiz Instruction</h2>
-            <p className="text-sm leading-snug mb-4">
-              {quiz_instructions}
-            </p>
-            <button
-              onClick={() => setShowHint((prev) => !prev)}
-              className="flex items-center gap-2 mb-2 hover:underline"
-            >
-              <span>💡</span> {showHint ? "Hide Hint" : "Show Hint"}
-            </button>
-
-            <button
-              onClick={() => {
-                // Get the URL parameters
-                const searchParams = new URLSearchParams(window.location.search);
-                const topic = searchParams.get('topic') || '';
-                const goal = searchParams.get('goal') || '';
-                const level = searchParams.get('level') || '';
-                
-                // Navigate back to the reading page with the same topic, goal, and level
-                navigate(`/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(goal)}&level=${encodeURIComponent(level)}`);
-              }}
-              className="flex items-center gap-2 hover:underline"
-            >
-              Go Back to Reading
-            </button>
-          </div>
+    <div className="fixed inset-0 flex bg-white" style={{ overflow: 'hidden' }}>
+      {/* Left Sidebar - Fixed width that won't shrink */}
+      <div 
+        className="w-56 flex flex-col h-full bg-[#a51515] text-white font-sans overflow-y-auto left-sidebar" 
+        style={{ minWidth: "224px", maxWidth: "224px" }}
+      >
+        {/* Logo - updated with new image */}
+        <div className="flex items-center px-3 pt-4 pb-2">
+          <img src="/Group 27.png" alt="ReadSmart Logo" className="h-8 mr-1" />
         </div>
-      </aside>
+        
+        {/* Topic and Goal info */}
+        {(() => {
+          const searchParams = new URLSearchParams(window.location.search);
+          const topic = searchParams.get('topic') || '';
+          const goal = searchParams.get('goal') || '';
+          const level = searchParams.get('level') || '';
+          
+          // Helper functions
+          const getTopicName = (topicCode: string): string => {
+            switch (topicCode) {
+              case 'srl': return 'Self-Regulated Learning';
+              case 'mcl': return 'Metacognitive Learning';
+              default: return topicCode.charAt(0).toUpperCase() + topicCode.slice(1);
+            }
+          };
+          
+          const getGoalName = (goalCode: string): string => {
+            switch (goalCode) {
+              case 'explore': return 'Explore a New Topic';
+              case 'literature': return 'Conduct a Literature Review';
+              default: return goalCode.charAt(0).toUpperCase() + goalCode.slice(1);
+            }
+          };
+          
+          return (
+            <div className="px-4 py-2 border-t border-white/30">
+              <div className="text-sm opacity-80">
+                <span className="font-bold">Topic:</span> {getTopicName(topic)}
+              </div>
+              <div className="text-sm opacity-80 mt-1">
+                <span className="font-bold">Goal:</span> {getGoalName(goal)}
+              </div>
+              <div className="text-sm opacity-80 mt-1">
+                <span className="font-bold">Level:</span> {level}
+              </div>
+            </div>
+          );
+        })()}
+        
+        {/* Quiz Instructions */}
+        <div className="px-4 py-3 border-t border-white/30">
+          <div className="text-sm font-bold mb-2">Quiz Instructions</div>
+          <p className="text-xs leading-snug mb-3 opacity-90">
+            {quiz_instructions}
+          </p>
+        </div>
+        
+        {/* Tools */}
+        <div className="px-4 py-3 border-t border-white/30">
+          <div className="text-sm font-bold mb-2">Tools</div>
+          <button
+            onClick={() => setShowHint((prev) => !prev)}
+            className="w-full py-2 mb-2 bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-medium rounded transition-colors flex items-center justify-center"
+          >
+            💡 {showHint ? "Hide Hint" : "Show Hint"}
+          </button>
+          <button
+            className="w-full py-2 bg-[#191919] text-white font-medium rounded hover:bg-black transition-colors flex items-center justify-center text-sm"
+            onClick={() => {
+              // Get the URL parameters
+              const searchParams = new URLSearchParams(window.location.search);
+              const topic = searchParams.get('topic') || '';
+              const goal = searchParams.get('goal') || '';
+              const level = searchParams.get('level') || '';
+              
+              // Navigate back to the reading page with the same topic, goal, and level
+              navigate(`/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(goal)}&level=${encodeURIComponent(level)}`);
+            }}
+          >
+            Go Back to Reading
+          </button>
+        </div>
+
+        {/* Cartoon character at bottom */}
+        <div className="mt-auto p-4 flex justify-center">
+          <img
+            src={cartoonBoy}
+            alt="Cartoon character"
+            className="w-32 h-32 object-contain"
+          />
+        </div>
+      </div>
 
       {/* Main Quiz Content */}
-      <main className="flex-1 bg-[#FFFCF8] text-black p-10 overflow-auto flex flex-col justify-between">
+      <main className="flex-1 bg-[#FFFCF8] text-black p-10 overflow-auto flex flex-col justify-between"
+            style={{ marginLeft: "0" }}
+      >
 
         <div>
           <h1 className="text-2xl font-extrabold mb-4">
@@ -138,13 +194,29 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
             <div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-900 p-4 rounded mb-6">
               <p className="text-sm italic mb-3">
                 Hint: {currentQuestion.hint}
-              </p>
-              <button
-                onClick={() => window.open('/sample-research-paper.pdf', '_blank')}
-                className="text-xs bg-[#a51515] text-white px-3 py-1 rounded hover:bg-[#8b1010] transition-colors"
-              >
-                📄 Review Paper
-              </button>
+              </p>                              <button
+                                onClick={() => {
+                                  // Get the URL parameters
+                                  const searchParams = new URLSearchParams(window.location.search);
+                                  const topic = searchParams.get('topic') || '';
+                                  const goal = searchParams.get('goal') || '';
+                                  
+                                  // Determine PDF path based on topic and goal
+                                  let pdfPath = '/sample-research-paper.pdf'; // fallback
+                                  if (topic === 'srl') {
+                                    if (goal === 'explore') {
+                                      pdfPath = '/paper1.pdf';
+                                    } else if (goal === 'literature') {
+                                      pdfPath = '/paper2.pdf';
+                                    }
+                                  }
+                                  
+                                  window.open(pdfPath, '_blank');
+                                }}
+                                className="text-xs bg-[#a51515] text-white px-3 py-1 rounded hover:bg-[#8b1010] transition-colors"
+                              >
+                                📄 Review Paper
+                              </button>
             </div>
           )}
           <ul className="space-y-4 mt-6 mb-10">

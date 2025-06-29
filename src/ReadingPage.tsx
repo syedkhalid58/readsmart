@@ -363,6 +363,17 @@ export default function ReadingPage() {
     };
   }, [isTimerActive]);
 
+  // Stop timer when all sections are completed
+  useEffect(() => {
+    const allSectionsCompleted = instructionData && 
+      Object.keys(instructionData.sections).length > 0 && 
+      Object.keys(instructionData.sections).every(key => completedSections[key]);
+    
+    if (allSectionsCompleted && isTimerActive) {
+      setIsTimerActive(false);
+    }
+  }, [completedSections, instructionData, isTimerActive]);
+
   return (
     <div className="fixed inset-0 flex bg-white" style={{ overflow: 'hidden' }}>
       {/* Left Sidebar - Fixed width that won't shrink */}

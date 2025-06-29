@@ -10,6 +10,8 @@ import { LevelProgressProvider } from "./LevelProgressContext";
 const QuizRoute = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [quizData, setQuizData] = React.useState<any[]>([]);
+  const [loading, setLoading] = React.useState(true);
 
   // Parse query parameters
   const searchParams = new URLSearchParams(location.search);
@@ -17,55 +19,51 @@ const QuizRoute = () => {
   const purpose = searchParams.get('goal') || '';
   const level = searchParams.get('level') || '';
 
-  // We could implement dynamic imports for quiz data here
-  // For now, let's use placeholder data
-  const quizData = [
-    {
-      question: "What is the main focus of Self-Regulated Learning?",
-      options: [
-        "Teacher-directed instruction",
-        "Students monitoring and controlling their own learning process",
-        "Standardized testing",
-        "External motivation techniques"
-      ],
-      correctIndex: 1,
-      reason: "Self-regulated learning focuses on students taking control of their learning process.",
-      skill_name: "SRL Understanding",
-      hint: "Think about who is in control of the learning process.",
-      missed_reason: "Misunderstanding the core concept of SRL",
-      correct_explanation: "SRL emphasizes learners taking an active role in monitoring, evaluating and adjusting their learning strategies."
-    },
-    {
-      question: "Which is NOT a key component of self-regulated learning?",
-      options: [
-        "Metacognition",
-        "Goal setting",
-        "Instructor approval",
-        "Self-monitoring"
-      ],
-      correctIndex: 2,
-      reason: "While instructors may provide guidance, SRL is about student autonomy, not instructor approval.",
-      skill_name: "SRL Components",
-      hint: "Consider which option depends on external validation rather than internal processes.",
-      missed_reason: "Confusing external validation with internal SRL processes",
-      correct_explanation: "SRL focuses on internal processes like metacognition, goal setting, and self-monitoring rather than external validation from instructors."
-    },
-    {
-      question: "What is the relationship between metacognition and self-regulated learning?",
-      options: [
-        "They are unrelated concepts",
-        "Metacognition is one component of self-regulated learning",
-        "Self-regulated learning is a subset of metacognition",
-        "They are identical concepts with different names"
-      ],
-      correctIndex: 1,
-      reason: "Metacognition (thinking about one's thinking) is a key component of self-regulated learning, which also includes motivation and behavior management.",
-      skill_name: "Metacognition",
-      hint: "Think about how these concepts relate - is one part of the other?",
-      missed_reason: "Misunderstanding the relationship between metacognition and SRL",
-      correct_explanation: "Self-regulated learning incorporates metacognition (awareness of one's thinking) along with motivational and behavioral components."
-    }
-  ];
+  // Load quiz data from public/data/quizes
+  React.useEffect(() => {
+    const loadQuizData = async () => {
+      try {
+        // Convert topic, purpose, level to the filename format
+        // topic_1_purpose1_level1.json
+        const topicNumber = topic === 'srl' ? '1' : '1';
+        const purposeNumber = purpose === 'explore' ? '1' : purpose === 'literature' ? '2' : '1';
+        
+        const filename = `topic_${topicNumber}_purpose${purposeNumber}_level${level}.json`;
+        const response = await fetch(`/data/quizes/${filename}`);
+        
+        if (!response.ok) {
+          throw new Error(`Failed to load quiz data: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        setQuizData(data);
+      } catch (error) {
+        console.error('Error loading quiz data:', error);
+        // Fallback to default quiz data
+        setQuizData([
+          {
+            question: "What is the main focus of Self-Regulated Learning?",
+            options: [
+              "Teacher-directed instruction",
+              "Students monitoring and controlling their own learning process",
+              "Standardized testing",
+              "External motivation techniques"
+            ],
+            correctIndex: 1,
+            reason: "Self-regulated learning focuses on students taking control of their learning process.",
+            skill_name: "SRL Understanding",
+            hint: "Think about who is in control of the learning process.",
+            missed_reason: "Misunderstanding the core concept of SRL",
+            correct_explanation: "SRL emphasizes learners taking an active role in monitoring, evaluating and adjusting their learning strategies."
+          }
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadQuizData();
+  }, [topic, purpose, level]);
 
   // Determine quiz title and instructions based on purpose and level
   let quiz_title = "Self-Regulated Learning Quiz";
@@ -81,6 +79,14 @@ const QuizRoute = () => {
       "Literature Review Basics - Level 1" : 
       "Advanced Literature Review - Level 2";
     quiz_instructions = "Test your understanding of conducting literature reviews on self-regulated learning.";
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <div className="text-lg font-medium">Loading quiz...</div>
+      </div>
+    );
   }
 
   return (
