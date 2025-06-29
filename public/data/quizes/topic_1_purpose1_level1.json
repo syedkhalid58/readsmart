@@ -1,82 +1,80 @@
-const dummyQuizData = [
+[
   {
-    question: "What is the primary focus of the MetaTutor system as described in the paper?",
-    options: [
-      "Teaching students advanced programming techniques",
-      "Supporting self-regulated learning while studying the circulatory system",
-      "Automating student assessments for biology courses",
-      "Providing virtual reality-based learning experiences"
+    "question": "What was the main purpose of the MetaTutor paper?",
+    "options": [
+      "To teach students how to use AI programming tools",
+      "To introduce a new VR biology simulator",
+      "To review 10+ years of research on MetaTutor and how it supports self-regulated learning",
+      "To compare medical school curricula across universities"
     ],
-    correctIndex: 2,
-    reason: "MetaTutor focuses on scaffolding self-regulated learning (SRL) while students learn about the human circulatory system, a key point for literature reviews on SRL systems.",
-    skill_name: "System Objective",
-    hint: "Page 2, first paragraph of the Introduction, outlines MetaTutor’s focus on SRL and the circulatory system."
+    "correctIndex": 2,
+    "reason": "The paper summarizes a decade of research on MetaTutor, focusing on how it supports self-regulated learning (SRL) using technology and data.",
+    "skill_name": "Understanding Paper Purpose",
+    "hint": "See the abstract and Introduction (page 2)."
   },
   {
-    question: "Which theoretical framework is central to MetaTutor’s design?",
-    options: [
-      "Cognitive behavioral theory",
-      "Social cognitive theory",
-      "Winne and Hadwin’s SRL model",
-      "Experiential learning theory"
+    "question": "Which learning strategies does MetaTutor support?",
+    "options": [
+      "Only memorization and multiple-choice answering",
+      "Note-taking, goal setting, judgments of learning, and summarizing",
+      "Essay writing and peer teaching",
+      "Drawing and free exploration without feedback"
     ],
-    correctIndex: 3,
-    reason: "MetaTutor is grounded in Winne and Hadwin’s SRL model, which describes four phases of self-regulated learning, relevant for situating the paper in SRL literature.",
-    skill_name: "Theoretical Foundations",
-    hint: "See page 2, Introduction, for the mention of Winne and Hadwin’s SRL model."
+    "correctIndex": 1,
+    "reason": "MetaTutor helps students use both cognitive and metacognitive strategies like summarizing, evaluating, and judging what they’ve learned.",
+    "skill_name": "SRL Strategy Recognition",
+    "hint": "See pages 7–9 (SRL Strategies and Findings)."
   },
   {
-    question: "What is the role of Gavin the Guide in MetaTutor?",
-    options: [
-      "Assists with summarizing content",
-      "Monitors students’ progress and prompts task understanding",
-      "Sets quiz questions for students",
-      "Designs the hypermedia interface"
+    "question": "Why are the authors comparing students with high and low prior knowledge?",
+    "options": [
+      "To test if some students guessed better on quizzes",
+      "To show how students with different backgrounds use SRL strategies differently",
+      "To highlight gender-based differences in education",
+      "To prove that prior knowledge doesn't matter in learning"
     ],
-    correctIndex: 2,
-    reason: "Gavin the Guide helps students understand tasks and monitors their progress, a feature to highlight when comparing MetaTutor to other systems in a literature review.",
-    skill_name: "Pedagogical Agent Functions",
-    hint: "Page 6 details the roles of the pedagogical agents, including Gavin the Guide."
+    "correctIndex": 1,
+    "reason": "A major finding was that students with more prior knowledge used SRL strategies (like metacognitive judgments) more effectively, key for comparing learners.",
+    "skill_name": "Learner Comparison Insight",
+    "hint": "See pages 7–9, especially the note-taking and metacognition sections."
+  },
+    {
+    "question": "What did researchers find about students with high prior knowledge?",
+    "options": [
+      "They used fewer strategies than other students",
+      "They needed more help from the agents",
+      "They were better at using metacognitive strategies like self-monitoring",
+      "They didn’t take notes at all"
+    ],
+    "correctIndex": 2,
+    "reason": "Students with more prior knowledge used strategies like judgments of learning more effectively, a key point in SRL research.",
+    "skill_name": "Learner Differences",
+    "hint": "See page 9 where metacognition and student types are discussed."
   },
   {
-    question: "What distinguishes the adaptive scaffolding condition in MetaTutor’s experiments?",
-    options: [
-      "It uses pedagogical agents to provide prompts and feedback",
-      "It restricts access to the SRL palette",
-      "It eliminates the use of multimodal data",
-      "It focuses solely on quiz performance"
+    "question": "Which feature makes MetaTutor stand out compared to other learning systems?",
+    "options": [
+      "It uses agents that coach students through learning strategies and collects rich data like eye tracking",
+      "It runs only on mobile phones",
+      "It grades essays automatically",
+      "It teaches math and history using cartoons"
     ],
-    correctIndex: 1,
-    reason: "The adaptive scaffolding condition involves pedagogical agents providing prompts and feedback to support SRL, a key methodological aspect for literature reviews.",
-    skill_name: "Experimental Design",
-    hint: "Page 3 describes the adaptive scaffolding vs. no-scaffolding conditions."
+    "correctIndex": 0,
+    "reason": "MetaTutor’s unique design includes pedagogical agents and multimodal data collection, setting it apart in the SRL field.",
+    "skill_name": "System Distinction",
+    "hint": "See System Design & Methods (pages 3–6)."
   },
   {
-    question: "How does MetaTutor use multimodal data to study learning processes?",
-    options: [
-      "By analyzing students’ written essays",
-      "By recording students’ verbal discussions",
-      "By combining data like eye tracking and log files",
-      "By tracking students’ mouse click speed"
+    "question": "What kind of information would you look for when including this paper in a literature review?",
+    "options": [
+      "How to install and run MetaTutor",
+      "How to run eye-tracking calibration",
+      "How the system supports SRL, what strategies were tested, and what challenges remain",
+      "The salaries of the researchers"
     ],
-    correctIndex: 3,
-    reason: "MetaTutor collects multimodal data, such as eye tracking and log files, to analyze learning processes, a critical point for discussing data-driven SRL research in your review.",
-    skill_name: "Data Analysis Methods",
-    hint: "Page 3 mentions multimodal data, including eye tracking and log files."
-  },
-  {
-    question: "What did the paper find about students’ metacognitive judgments in MetaTutor?",
-    options: [
-      "Low prior knowledge students used more judgments of learning (JOLs)",
-      "Adaptive scaffolding had no impact on metacognitive judgments",
-      "Metacognitive judgments were unrelated to learning outcomes",
-      "High prior knowledge students made more effective metacognitive judgments"
-    ],
-    correctIndex: 4,
-    reason: "High prior knowledge students used more effective metacognitive judgments (e.g., JOLs), a finding to compare with other SRL studies in your literature review.",
-    skill_name: "Metacognitive Processes",
-    hint: "Page 9, under Metacognition, discusses findings about metacognitive judgments and prior knowledge."
+    "correctIndex": 2,
+    "reason": "For a literature review, you're focusing on contribution, design, methods, findings, and future gaps, not technical or logistical details.",
+    "skill_name": "Literature Review Focus",
+    "hint": "Think back to what you tracked in your notes and wrap-up section."
   }
-];
-
-export default dummyQuizData;
+]

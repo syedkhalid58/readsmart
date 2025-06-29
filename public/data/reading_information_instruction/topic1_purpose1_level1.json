@@ -8,7 +8,7 @@
       "end_page": 1,
       "read_instructions_bullets": [
         [
-          "👋 Welcome! You're about to begin your literature review journey. First, take a moment to read the title of the paper on page 1. Let the title guide your expectations — what do you think this paper might be about?"
+          "👋 Welcome! You're about to begin your literature review journey. First, take a moment to read the title of the paper on page 1. Let the title guide your expectations, what do you think this paper might be about?"
         ],
         [
           "📄 Now look at the abstract. This is the short summary paragraph at the start of the paper. It tells you what the paper is about overall."
@@ -28,7 +28,7 @@
           "🤔 Now, ask yourself: Why is this paper important to me? Based on the abstract, does it review past research, present new experiments, or offer future directions? Make a note of this."
         ],
         [
-          "⏳ The abstract might mention '10 years of research'. That's significant — it means this paper is not a small study but a summary of many years of work. Highlight that."
+          "⏳ The abstract might mention '10 years of research'. That's significant, it means this paper is not a small study but a summary of many years of work. Highlight that."
         ],
         [
           "💡 Look at the last sentence of the abstract. It often tells you the most important outcomes or themes of the paper. Try to summarize that in your own words."
@@ -92,7 +92,7 @@
           "📝 Look at how the paper discusses **note-taking**. They cite specific studies (e.g., Trevors et al., 2014; Taub & Azevedo, 2019). Highlight these names and add them to your reference tracker. You'll probably want to look them up later!"
         ],
         [
-          "🔍 Ask: Did note-taking help students learn better? Did it depend on whether students had high or low prior knowledge? Summarize what you learn in your notes — this is great comparison material for later reviews."
+          "🔍 Ask: Did note-taking help students learn better? Did it depend on whether students had high or low prior knowledge? Summarize what you learn in your notes, this is great comparison material for later reviews."
         ],
         [
           "👁️ You'll see sections about **eye tracking** and students' gaze patterns. These are important findings, but if the descriptions feel too technical, it's okay to skim. Instead, focus on the takeaway: how attention differed based on student background."
@@ -119,7 +119,7 @@
       "end_page": 9,
       "read_instructions_bullets": [
         [
-          "📍 This section (pages 8–9) is **optional** — but useful if you're trying to understand **research gaps**.",
+          "📍 This section (pages 8–9) is **optional**, but useful if you're trying to understand **research gaps**.",
           "Focus here if you want to learn what problems future systems should solve.",
           "If your review is focused only on current strategies, you can skim or skip it."
         ],
@@ -138,7 +138,7 @@
         ],
         [
           "🚀 Next, they talk about **future technologies** like virtual reality and deeper multimodal integration.",
-          "These are important **trends** — note them in a tag or section called 'Emerging Topics'."
+          "These are important **trends**, note them in a tag or section called 'Emerging Topics'."
         ],
         [
           "🔗 If you're planning to do future work in this area, this section helps you position your ideas in a forward-looking way.",
@@ -146,14 +146,14 @@
         ],
         [
           "🧪 The paper briefly critiques current methods.",
-          "Note anything they say about limitations — especially related to measuring learning or adapting to students."
+          "Note anything they say about limitations, especially related to measuring learning or adapting to students."
         ],
         [
           "🤝 You'll see connections to broader fields like **affective computing**, **learning analytics**, or **educational AI**.",
-          "Add these keywords to your tracker — they can help you branch out later."
+          "Add these keywords to your tracker, they can help you branch out later."
         ],
         [
-          "⏩ Don't worry if some parts here feel speculative or high-level — you're just getting a sense of the road ahead.",
+          "⏩ Don't worry if some parts here feel speculative or high-level, you're just getting a sense of the road ahead.",
           "You can skim future-tech mentions if they seem too advanced right now."
         ],
         [
@@ -197,12 +197,12 @@
         [
           "🌐 Go to Google Scholar and type in: 'MetaTutor Azevedo'.",
           "Look at the papers that **cite this one**.",
-          "Pick one that looks interesting and save the link in your tracker — this helps you follow the research chain forward."
+          "Pick one that looks interesting and save the link in your tracker, this helps you follow the research chain forward."
         ],
         [
           "📖 Optional: Check one of the studies *this paper cites*.",
           "Go back to the Introduction or Findings sections and choose a study that was mentioned more than once.",
-          "Look it up — it's probably influential!"
+          "Look it up, it's probably influential!"
         ],
         [
           "🤖 Use the AI link to ask for help summarizing:",

@@ -1,82 +1,106 @@
-const dummyQuizData = [
+[
   {
-    question: "What is the primary research focus of MetaTutor as outlined in the paper?",
-    options: [
-      "Developing virtual reality simulations for biology",
-      "Enhancing self-regulated learning while studying the circulatory system",
-      "Automating assessment of student performance",
-      "Teaching programming through intelligent tutoring"
+    "question": "How does Betty’s Brain fundamentally differ from MetaTutor in its learning model?",
+    "options": [
+      "Betty uses multiple agents, while MetaTutor uses none",
+      "MetaTutor teaches students through scaffolding; Betty’s Brain has students learn by teaching an agent",
+      "MetaTutor is open-ended; Betty’s Brain only allows linear quizzes",
+      "Betty's Brain relies on peer teaching, whereas MetaTutor uses self-assessment exclusively"
     ],
-    correctIndex: 2,
-    reason: "MetaTutor focuses on enhancing self-regulated learning (SRL) while students learn about the human circulatory system, a key contribution for SRL literature.",
-    skill_name: "Research Focus",
-    hint: "Page 2, first paragraph of the Introduction, highlights MetaTutor’s focus on SRL and the circulatory system."
+    "correctIndex": 1,
+    "reason": "Betty’s Brain flips the learning dynamic, students teach the system agent (Betty) by building causal models, which contrasts MetaTutor’s ITS scaffolding design.",
+    "skill_name": "Comparative Learning Models",
+    "hint": "See Getting Reoriented and Focused Introduction Pass."
   },
   {
-    question: "Which theoretical model underpins MetaTutor’s approach to SRL?",
-    options: [
-      "Winne and Hadwin’s Information Processing Theory of SRL",
-      "Bandura’s Social Cognitive Theory",
-      "Skinner’s Behaviorist Theory",
-      "Vygotsky’s Sociocultural Theory"
+    "question": "What key challenge emerged when Betty’s Brain was implemented in real classrooms?",
+    "options": [
+      "Students had too much prior knowledge",
+      "Teachers refused to use it",
+      "Students struggled to connect quiz feedback to model refinement",
+      "The interface crashed frequently"
     ],
-    correctIndex: 1,
-    reason: "MetaTutor is grounded in Winne and Hadwin’s Information Processing Theory of SRL, which provides a framework for its four-phase learning cycle, relevant for SRL literature reviews.",
-    skill_name: "Theoretical Underpinnings",
-    hint: "Page 2, under Introduction, references Winne and Hadwin’s SRL model."
+    "correctIndex": 2,
+    "reason": "In classroom use, students often failed to use feedback to improve their models, a key SRL readiness mismatch.",
+    "skill_name": "Real-World Deployment Challenges",
+    "hint": "See Transition to Real-World Use."
   },
   {
-    question: "How does the pedagogical agent Mary the Monitor contribute to MetaTutor?",
-    options: [
-      "She designs the system’s hypermedia content",
-      "She grades quizzes automatically",
-      "She prompts students to monitor their learning progress",
-      "She restricts access to the SRL palette"
+    "question": "What did the “hierarchical task model” in the system redesign aim to do?",
+    "options": [
+      "Replace quizzes with essays",
+      "Automatically adapt content to student mood",
+      "Explicitly map task structure to student actions for better tracking and scaffolding",
+      "Allow students to choose their own avatars"
     ],
-    correctIndex: 3,
-    reason: "Mary the Monitor prompts students to monitor their learning progress through metacognitive judgments, a feature to compare with other tutoring systems in a literature review.",
-    skill_name: "Pedagogical Agent Roles",
-    hint: "Page 6 describes the roles of the four pedagogical agents, including Mary the Monitor."
+    "correctIndex": 2,
+    "reason": "The redesign aligned task types, system tasks, and interface elements to clarify what students were doing and when, improving traceability and reducing ambiguity.",
+    "skill_name": "System Redesign Insight",
+    "hint": "See System Redesign & Task Modeling."
   },
   {
-    question: "What distinguishes MetaTutor’s adaptive scaffolding condition in its experimental design?",
-    options: [
-      "It limits student interaction with content",
-      "It removes access to multimodal data",
-      "It uses pedagogical agents to prompt and provide feedback",
-      "It focuses only on prior knowledge assessment"
+    "question": "Why did the authors develop “Coherence Analysis” (CA) as a new metric?",
+    "options": [
+      "To evaluate final test scores more quickly",
+      "To categorize teacher performance",
+      "To analyze *how* students engaged with tasks, not just whether they succeeded",
+      "To automatically grade essays submitted by students"
     ],
-    correctIndex: 3,
-    reason: "The adaptive scaffolding condition uses pedagogical agents to prompt students and provide feedback, a methodological feature to discuss in SRL system comparisons.",
-    skill_name: "Experimental Methodology",
-    hint: "Page 3 outlines the adaptive scaffolding vs. no-scaffolding conditions."
+    "correctIndex": 2,
+    "reason": "CA tracks behavioral signals like model edit quality, disengagement, and productive use of system features, a process-oriented assessment approach.",
+    "skill_name": "Process-Oriented Metrics",
+    "hint": "See Lessons, Metrics, and Future Paths."
   },
   {
-    question: "What role does multimodal data play in MetaTutor’s research?",
-    options: [
-      "It records students’ verbal explanations",
-      "It combines sources like eye tracking and log files to analyze learning",
-      "It tracks students’ physical movements",
-      "It measures typing speed during note-taking"
+    "question": "What do the learner cluster profiles (e.g., “Engaged/Efficient”, “Confused Guessers”) in the paper help researchers understand?",
+    "options": [
+      "Student grades across semesters",
+      "What programming languages students prefer",
+      "Different SRL strategy pathways among learners with similar scores",
+      "The best time of day to study"
     ],
-    correctIndex: 2,
-    reason: "MetaTutor uses multimodal data, such as eye tracking and log files, to analyze learning processes, a significant contribution to data-driven SRL research.",
-    skill_name: "Data Analysis",
-    hint: "Page 3 discusses multimodal data, including eye tracking and log files."
+    "correctIndex": 2,
+    "reason": "These clusters reveal that similar learning outcomes can emerge from very different behavioral paths, critical for future personalization and scaffolding.",
+    "skill_name": "Learner Modeling",
+    "hint": "See Lessons, Metrics, and Future Paths."
   },
   {
-    question: "What did the paper find about metacognitive judgments in students with high prior knowledge?",
-    options: [
-      "They used more effective judgments of learning (JOLs)",
-      "They avoided using metacognitive judgments",
-      "They performed worse than low prior knowledge students",
-      "They relied solely on pedagogical agent feedback"
+    "question": "Why is 'learning by teaching' considered a significant design shift in educational technology?",
+    "options": [
+      "It lets students program the software",
+      "It mimics traditional classroom teaching",
+      "It places metacognitive responsibility on the learner as they teach the agent",
+      "It reduces cognitive load for students"
     ],
-    correctIndex: 1,
-    reason: "Students with high prior knowledge used more effective metacognitive judgments like JOLs, a finding to compare with other SRL studies in a literature review.",
-    skill_name: "Metacognitive Findings",
-    hint: "Page 9, under Metacognition, discusses findings on metacognitive judgments."
+    "correctIndex": 2,
+    "reason": "Having students teach an agent makes them engage in reflective learning, planning, and feedback processing, core SRL behaviors.",
+    "skill_name": "Instructional Design Understanding",
+    "hint": "See Focused Introduction Pass."
+  },
+  {
+    "question": "If writing a literature review comparing MetaTutor and Betty’s Brain, which angle would BEST highlight their design difference?",
+    "options": [
+      "Which one used more colors and visuals",
+      "The funding source of each system",
+      "How each system models and supports SRL: scaffolding vs. teaching",
+      "Whether they were used in Europe or North America"
+    ],
+    "correctIndex": 2,
+    "reason": "MetaTutor scaffolds SRL using agents and feedback; Betty’s Brain has students demonstrate SRL by teaching and revising.",
+    "skill_name": "Literature Review Framing",
+    "hint": "See Core Idea summary and Lessons section."
+  },
+  {
+    "question": "In a literature review on SRL systems, what insight does 'process-oriented analysis' like Coherence Analysis contribute?",
+    "options": [
+      "It describes emotional engagement levels",
+      "It tells us which tools students like best",
+      "It explains *how* students used the system, not just what they achieved",
+      "It shows students’ hardware preferences"
+    ],
+    "correctIndex": 2,
+    "reason": "Coherence Analysis gives insight into strategic behavior, disengagement, and action quality, critical for understanding SRL processes.",
+    "skill_name": "Process Analysis for Reviews",
+    "hint": "See Coherence Analysis in final section."
   }
-];
-
-export default dummyQuizData;
+]

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { 
   FaFileAlt, 
@@ -8,15 +8,8 @@ import {
   FaLanguage, 
   FaRobot, 
   FaInfoCircle,
-  FaQuoteRight,
-  FaSearchPlus,
-  FaSearchMinus
+  FaQuoteRight
 } from "react-icons/fa";
-import { Document, Page } from 'react-pdf';
-import './pdf-highlight.css';
-import './pdf-helper.css'; // Additional PDF styling fixes
-import './toolbar.css'; // Fix for toolbar hover effects
-import './print.css';
 
 // Define interfaces for dynamic content
 interface SectionData {
@@ -57,82 +50,28 @@ const formatTime = (seconds: number): string => {
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 };
 
-// Set up PDF.js worker
-// import { pdfjs } from 'react-pdf';
-// console.log('pdfjs version:', pdfjs.version);
-// pdfjs.GlobalWorkerOptions.workerSrc =
-//   `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+// Helper function to get user-friendly topic name
+const getTopicName = (topicCode: string): string => {
+  switch (topicCode) {
+    case 'srl':
+      return 'Self-Regulated Learning';
+    case 'mcl':
+      return 'Metacognitive Learning';
+    default:
+      return topicCode.charAt(0).toUpperCase() + topicCode.slice(1);
+  }
+};
 
-// Define TypeScript interface for PDFViewer props
-interface PDFViewerProps {
-  file: string;
-  pageNumber: number;
-  onLoadSuccess: ({ numPages }: { numPages: number }) => void;
-  scale: number;
-  options: {
-    cMapUrl: string;
-    cMapPacked: boolean;
-  };
-}
-
-// Main PDF viewing component with proper TypeScript typing
-const PDFViewer: React.FC<PDFViewerProps> = ({ file, pageNumber, onLoadSuccess, scale, options }) => {
-  console.log('PDFViewer rendering with file:', file);
-  console.log('Full file path being used:', file);
-  console.log('PDF options:', options);
-  
-  return (
-    <div className="w-full h-full flex items-start justify-center bg-gray-200 overflow-auto pt-4">
-      <Document
-        file={file}
-        onLoadSuccess={(pdf) => {
-          console.log('PDF loaded successfully! Pages:', pdf.numPages);
-          onLoadSuccess(pdf);
-        }}
-        onLoadError={(error) => {
-          console.error('PDF load error:', error);
-          console.error('Error details:', {
-            message: error.message,
-            name: error.name,
-            stack: error.stack
-          });
-          console.error('Attempted to load file:', file);
-          console.error('Current window location:', window.location.href);
-        }}
-        onSourceError={(error) => {
-          console.error('PDF source error:', error);
-        }}
-        loading={<div className="text-gray-500 p-8">Loading PDF...</div>}
-        error={<div className="text-red-500 p-8">Failed to load PDF. Check console for details.</div>}
-        options={options}
-      >
-        <div style={{ position: 'relative', minWidth: 'fit-content', minHeight: 'fit-content' }}>
-          <Page 
-            pageNumber={pageNumber}
-            scale={scale} 
-            className="shadow-lg"
-            renderTextLayer={true}
-            renderAnnotationLayer={true}
-            onLoadSuccess={() => {
-              console.log('Page loaded successfully, text layer should be available');
-              // Add a small delay to ensure text layer is rendered
-              setTimeout(() => {
-                const textLayer = document.querySelector('.react-pdf__Page__textContent');
-                console.log('Text layer found:', textLayer);
-                if (textLayer) {
-                  console.log('Text layer children:', textLayer.children.length);
-                  console.log('Text layer styles:', window.getComputedStyle(textLayer));
-                }
-              }, 1000);
-            }}
-            onLoadError={(error) => {
-              console.error('Page load error:', error);
-            }}
-          />
-        </div>
-      </Document>
-    </div>
-  );
+// Helper function to get user-friendly goal name
+const getGoalName = (goalCode: string): string => {
+  switch (goalCode) {
+    case 'explore':
+      return 'Explore a New Topic';
+    case 'literature':
+      return 'Literature Review';
+    default:
+      return goalCode.charAt(0).toUpperCase() + goalCode.slice(1);
+  }
 };
 
 export default function ReadingPage() {
@@ -151,27 +90,26 @@ export default function ReadingPage() {
   const [completedSections, setCompletedSections] = useState<{[key: string]: boolean}>({});
   const [pdfPath, setPdfPath] = useState<string>("/sample-research-paper.pdf");
   
-  const [numPages, setNumPages] = useState<number>(0);
-  const [pageNumber, setPageNumber] = useState<number>(1);
-  const [scale, setScale] = useState<number>(0.8); // Default to 80% zoom for better rendering
-  
-  // Text selection and copy functionality
-  const [selectedText, setSelectedText] = useState<string>("");
-  const [showCopyButton, setShowCopyButton] = useState<boolean>(false);
-  const [copyButtonPosition, setCopyButtonPosition] = useState<{x: number, y: number}>({x: 0, y: 0});
-  
   // Note taking functionality
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false);
   const [noteText, setNoteText] = useState<string>("");
   const [notes, setNotes] = useState<string[]>([]);
   const [notesCollapsed, setNotesCollapsed] = useState<boolean>(false);
-  // We can remove the unused state variable
-  // const [notesChanged, setNotesChanged] = useState<boolean>(false);
   
   // Reading timer state
   const [readingTime, setReadingTime] = useState<number>(0);
   const [isTimerActive, setIsTimerActive] = useState<boolean>(false);
   
+  // Instruction visibility state
+  const [showInstructions, setShowInstructions] = useState<boolean>(false);
+  
+  // References tracking functionality
+  const [showReferencesModal, setShowReferencesModal] = useState<boolean>(false);
+  const [references, setReferences] = useState<{paper: string, author: string, year: string}[]>([]);
+  const [newReference, setNewReference] = useState<{paper: string, author: string, year: string}>({
+    paper: "", author: "", year: ""
+  });
+
   // Function to toggle note modal visibility
   const toggleNoteModal = () => {
     setShowNoteModal(prev => !prev);
@@ -182,20 +120,6 @@ export default function ReadingPage() {
     e.preventDefault();
     addNote(noteText);
   };
-  
-  // Instruction visibility state
-  const [showInstructions, setShowInstructions] = useState<boolean>(false);
-  
-  // Add container ref for PDF
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  // References tracking functionality
-  const [showReferencesModal, setShowReferencesModal] = useState<boolean>(false);
-  const [references, setReferences] = useState<{paper: string, author: string, year: string}[]>([]);
-  const [newReference, setNewReference] = useState<{paper: string, author: string, year: string}>({
-    paper: "", author: "", year: ""
-  });
-  
   
   // Function to toggle references modal visibility
   const toggleReferencesModal = () => {
@@ -269,245 +193,132 @@ export default function ReadingPage() {
         const sectionKeys = Object.keys(data.sections);
         if (sectionKeys.length > 0) {
           setCurrentSectionKey(sectionKeys[0]);
-          setCurrentSectionPartIndex(0);
-          
-          // Initialize completion status
-          const initialCompletion: {[key: string]: boolean} = {};
-          sectionKeys.forEach(key => {
-            initialCompletion[key] = false;
-          });
-          setCompletedSections(initialCompletion);
         }
       } else {
-        console.error('Failed to load instruction data:', response.status, response.statusText);
-        console.error('Attempted URL:', `/data/reading_information_instruction/${fileName}`);
+        console.error(`Failed to load ${fileName}: ${response.status} ${response.statusText}`);
+        setInstructionData(null);
       }
     } catch (error) {
       console.error('Error loading instruction data:', error);
+      setInstructionData(null);
     }
   };
 
-  const toggleSection = (section: keyof typeof completedSections) => {
-    setCompletedSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
-  };
-
   // Get current section data
-  const getCurrentSection = () => {
+  const getCurrentSection = (): SectionData | null => {
     if (!instructionData || !currentSectionKey) return null;
-    return instructionData.sections[currentSectionKey];
+    return instructionData.sections[currentSectionKey] || null;
   };
 
-  // Get current instructions
-  const getCurrentInstructions = () => {
+  // Get current instructions based on section and part
+  const getCurrentInstructions = (): string[] => {
     const section = getCurrentSection();
     if (!section) return [];
     
     const bullets = section.read_instructions_bullets;
     if (Array.isArray(bullets[0])) {
-      // It's a list of lists, return the current part
+      // Multi-part instructions
       return (bullets as string[][])[currentSectionPartIndex] || [];
     } else {
-      // It's a simple list
+      // Single-part instructions
       return bullets as string[];
     }
   };
 
-  // Navigation functions
+  // Handle navigation to next instruction/section
   const handleNext = () => {
     const section = getCurrentSection();
     if (!section || !instructionData) return;
     
     const bullets = section.read_instructions_bullets;
+    
     if (Array.isArray(bullets[0])) {
-      // Multi-part section
+      // Multi-part instructions
       const totalParts = (bullets as string[][]).length;
       if (currentSectionPartIndex < totalParts - 1) {
-        // Move to next part of current section
         setCurrentSectionPartIndex(prev => prev + 1);
       } else {
-        // Move to next section
-        moveToNextSection();
+        // Move to next section or finish
+        finishSection();
       }
     } else {
-      // Single part section, move to next section
-      moveToNextSection();
+      // Single-part instructions - finish section
+      finishSection();
     }
   };
 
-  const moveToNextSection = () => {
-    if (!instructionData) return;
-    
-    const sectionKeys = Object.keys(instructionData.sections);
-    const currentIndex = sectionKeys.indexOf(currentSectionKey);
-    
+  // Handle navigation to previous instruction/section
+  const handlePrevious = () => {
+    if (currentSectionPartIndex > 0) {
+      setCurrentSectionPartIndex(prev => prev - 1);
+    } else {
+      // Go to previous section
+      const sectionKeys = Object.keys(instructionData?.sections || {});
+      const currentIndex = sectionKeys.indexOf(currentSectionKey);
+      if (currentIndex > 0) {
+        const prevSectionKey = sectionKeys[currentIndex - 1];
+        setCurrentSectionKey(prevSectionKey);
+        
+        // Set to last part of previous section
+        const prevSection = instructionData?.sections[prevSectionKey];
+        if (prevSection && Array.isArray(prevSection.read_instructions_bullets[0])) {
+          const totalParts = (prevSection.read_instructions_bullets as string[][]).length;
+          setCurrentSectionPartIndex(totalParts - 1);
+        } else {
+          setCurrentSectionPartIndex(0);
+        }
+      }
+    }
+  };
+
+  // Finish current section and move to next
+  const finishSection = () => {
     // Mark current section as completed
     setCompletedSections(prev => ({
       ...prev,
       [currentSectionKey]: true
     }));
     
-    if (currentIndex < sectionKeys.length - 1) {
-      // Move to next section
-      setCurrentSectionKey(sectionKeys[currentIndex + 1]);
-      setCurrentSectionPartIndex(0);
-    } else {
-      // This was the last section, show congratulations and prompt to take quiz
-      setShowInstructions(false); // Hide instructions to show congratulations message
-    }
-  };
-
-  const copySelectedText = async () => {
-    if (selectedText) {
-      try {
-        await navigator.clipboard.writeText(selectedText);
-        // Show success feedback
-        setShowCopyButton(false);
-        
-        // Clear selection
-        const selection = window.getSelection();
-        if (selection) {
-          selection.removeAllRanges();
-        }
-        
-        // Show temporary success message
-        const successDiv = document.createElement('div');
-        successDiv.innerHTML = '✓ Text copied!';
-        successDiv.style.position = 'fixed';
-        successDiv.style.top = '20px';
-        successDiv.style.right = '20px';
-        successDiv.style.backgroundColor = '#10b981';
-        successDiv.style.color = 'white';
-        successDiv.style.padding = '8px 16px';
-        successDiv.style.borderRadius = '6px';
-        successDiv.style.zIndex = '9999';
-        successDiv.style.fontSize = '14px';
-        successDiv.style.fontWeight = '500';
-        document.body.appendChild(successDiv);
-        
-        setTimeout(() => {
-          document.body.removeChild(successDiv);
-        }, 2000);
-        
-      } catch (err) {
-        console.error('Failed to copy text: ', err);
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = selectedText;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        setShowCopyButton(false);
-      }
-    }
-  };
-
-  // Handle text selection globally instead of on the PDF container
-  useEffect(() => {
-    const handleSelectionChange = () => {
-      const selection = window.getSelection();
-      console.log('Selection change detected:', selection?.toString());
-      
-      if (selection && selection.toString().trim()) {
-        const selectedText = selection.toString().trim();
-        console.log('Selected text:', selectedText);
-        
-        // Only show copy button if the selection is within the PDF text layer
-        try {
-          const range = selection.getRangeAt(0);
-          const container = range.commonAncestorContainer;
-          console.log('Selection container:', container);
-          
-          const pdfTextLayer = container.nodeType === Node.TEXT_NODE 
-            ? container.parentElement?.closest('.react-pdf__Page__textContent')
-            : (container as Element)?.closest('.react-pdf__Page__textContent');
-          
-          console.log('PDF text layer found:', pdfTextLayer);
-          
-          if (pdfTextLayer) {
-            const rect = range.getBoundingClientRect();
-            console.log('Selection rect:', rect);
-            setSelectedText(selectedText);
-            setShowCopyButton(true);
-            setCopyButtonPosition({
-              x: rect.right + 10,
-              y: rect.top - 5
-            });
-          } else {
-            console.log('Selection not in PDF text layer');
-            setShowCopyButton(false);
-            setSelectedText("");
-          }
-        } catch (e) {
-          console.error('Error handling selection:', e);
-          // Handle any errors with range access
-          setShowCopyButton(false);
-          setSelectedText("");
-        }
+    // Move to next section
+    if (instructionData) {
+      const sectionKeys = Object.keys(instructionData.sections);
+      const currentIndex = sectionKeys.indexOf(currentSectionKey);
+      if (currentIndex < sectionKeys.length - 1) {
+        setCurrentSectionKey(sectionKeys[currentIndex + 1]);
+        setCurrentSectionPartIndex(0);
       } else {
-        setShowCopyButton(false);
-        setSelectedText("");
+        // All sections completed - hide instructions to show congratulations
+        setShowInstructions(false);
       }
-    };
+    }
+  };
 
-    document.addEventListener('selectionchange', handleSelectionChange);
-    return () => document.removeEventListener('selectionchange', handleSelectionChange);
-  }, []);
+  // Toggle section in progress list
+  const toggleSection = (sectionKey: string) => {
+    setCurrentSectionKey(sectionKey);
+    setCurrentSectionPartIndex(0);
+    setShowInstructions(true);
+  };
 
-  // Handle keyboard shortcuts
+  // Start reading function
+  const startReading = () => {
+    setShowInstructions(true);
+    setIsTimerActive(true);
+  };
+
+  // Parse URL parameters
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // Ctrl+C or Cmd+C to copy selected text
-      if ((event.ctrlKey || event.metaKey) && event.key === 'c' && selectedText) {
-        event.preventDefault();
-        copySelectedText();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [selectedText]);
-
-  function onDocumentLoadSuccess({ numPages }: { numPages: number }): void {
-    setNumPages(numPages);
-  }
-
-  function changePage(offset: number): void {
-    setPageNumber(prevPageNumber => prevPageNumber + offset);
-  }
-
-  function previousPage(): void {
-    changePage(-1);
-  }
-
-  function nextPage(): void {
-    changePage(1);
-  }
-
-  // Parse URL parameters and load instruction data
-  useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    const topic = searchParams.get('topic') || "";
-    const goal = searchParams.get('goal') || "";
-    const level = searchParams.get('level') || "";
+    const urlParams = new URLSearchParams(location.search);
+    const topic = urlParams.get('topic') || '';
+    const goal = urlParams.get('goal') || '';
+    const level = urlParams.get('level') || '';
     
-    console.log("URL params received:", { topic, goal, level });
     setParams({ topic, goal, level });
     
-    // Load instruction data if all parameters are present
     if (topic && goal && level) {
       loadInstructionData(topic, goal, level);
     }
   }, [location]);
-  
-  // Memoize the options object to prevent unnecessary re-renders
-  const pdfOptions = useMemo(() => ({
-    cMapUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/cmaps/',
-    cMapPacked: true,
-  }), []);
 
   // Load notes from localStorage on mount
   useEffect(() => {
@@ -518,12 +329,14 @@ export default function ReadingPage() {
         if (Array.isArray(parsedNotes)) {
           setNotes(parsedNotes);
         }
-      } catch (e) {
-        console.error("Error parsing saved notes:", e);
+      } catch (error) {
+        console.error('Error parsing saved notes:', error);
       }
     }
-    
-    // Load references from localStorage
+  }, [params.topic, params.goal, params.level]);
+
+  // Load references from localStorage on mount
+  useEffect(() => {
     const savedReferences = localStorage.getItem(`reading-references-${params.topic}-${params.goal}-${params.level}`);
     if (savedReferences) {
       try {
@@ -531,41 +344,31 @@ export default function ReadingPage() {
         if (Array.isArray(parsedReferences)) {
           setReferences(parsedReferences);
         }
-      } catch (e) {
-        console.error("Error parsing saved references:", e);
+      } catch (error) {
+        console.error('Error parsing saved references:', error);
       }
     }
   }, [params.topic, params.goal, params.level]);
-  
+
   // Reading timer effect
   useEffect(() => {
-    let timerId: number | undefined;
-    
+    let interval: number;
     if (isTimerActive) {
-      timerId = window.setInterval(() => {
-        setReadingTime(prevTime => prevTime + 1);
+      interval = setInterval(() => {
+        setReadingTime(prev => prev + 1);
       }, 1000);
     }
-    
     return () => {
-      if (timerId) {
-        clearInterval(timerId);
-      }
+      if (interval) clearInterval(interval);
     };
   }, [isTimerActive]);
-  
-  // Start the timer when "Start Reading" is clicked
-  const startReading = () => {
-    setShowInstructions(true);
-    setIsTimerActive(true);
-  };
 
   return (
-    <div className="fixed inset-0 flex bg-white">
+    <div className="fixed inset-0 flex bg-white" style={{ overflow: 'hidden' }}>
       {/* Left Sidebar - Fixed width that won't shrink */}
       <div 
-        className="w-56 flex flex-col h-full bg-[#a51515] text-white font-sans z-20 overflow-y-auto left-sidebar" 
-        style={{ minWidth: "224px", maxWidth: "224px", position: 'relative' }}
+        className="w-56 flex flex-col h-full bg-[#a51515] text-white font-sans overflow-y-auto left-sidebar" 
+        style={{ minWidth: "224px", maxWidth: "224px" }}
       >
         {/* Logo - updated with new image */}
         <div className="flex items-center px-3 pt-4 pb-2">
@@ -602,6 +405,9 @@ export default function ReadingPage() {
               <FaHome 
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={() => {
+                  // Stop the reading timer
+                  setIsTimerActive(false);
+                  
                   // Clear notes when navigating home
                   setNotes([]);
                   localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
@@ -742,115 +548,29 @@ export default function ReadingPage() {
         </div>
       </div>
 
-
-      {/* Main PDF Area - Will expand/contract as needed */}
+      {/* Main PDF Area - Simple embedded PDF */}
       <div 
-        className="flex-1 flex flex-col h-full relative group bg-gray-200"
-        style={{ userSelect: 'text', pointerEvents: 'auto', position: 'relative' }}
+        className="flex-1 flex flex-col h-full relative bg-gray-50"
       >
-        {/* Floating Top Toolbar - Hidden until hover */}
-        <div 
-          className="absolute top-0 left-0 w-full z-[100] flex items-center justify-between bg-white/90 border-b p-1
-                    opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300"
-        >
-          <div className="flex items-center space-x-2">
-            <button 
-              onClick={previousPage} 
-              disabled={pageNumber <= 1}
-              className="px-3 py-1 bg-white border rounded disabled:opacity-50"
-            >
-              Previous
-            </button>
-            <span className="text-sm" style={{ color: '#111', fontWeight: 600 }}>
-              Page {pageNumber} of {numPages}
-            </span>
-            <button 
-              onClick={nextPage} 
-              disabled={pageNumber >= numPages}
-              className="px-3 py-1 bg-white border rounded disabled:opacity-50"
-            >
-              Next
-            </button>
-          </div>
-          <div className="flex items-center space-x-2">
-            <button 
-              onClick={() => setScale(prev => Math.min(prev + 0.1, 2))}
-              className="p-2 border rounded flex items-center justify-center"
-              style={{ color: '#fff', background: '#222', marginLeft: 8, marginRight: 2 }}
-              title="Zoom In"
-            >
-              <FaSearchPlus />
-            </button>
-            <button 
-              onClick={() => setScale(prev => Math.max(prev - 0.1, 0.5))}
-              className="p-2 border rounded flex items-center justify-center"
-              style={{ color: '#fff', background: '#222', marginLeft: 2 }}
-              title="Zoom Out"
-            >
-              <FaSearchMinus />
-            </button>
-          </div>
+        {/* Simple PDF Embed */}
+        <div className="flex-1 h-full w-full p-4">
+          <embed
+            src={pdfPath}
+            type="application/pdf"
+            width="100%"
+            height="100%"
+            className="border rounded shadow-lg"
+          />
         </div>
 
-        {/* PDF Scroll Area - Only THIS container should scroll */}
-        <div 
-          className="flex-1 h-full w-full relative overflow-auto scroll-container"
-          ref={containerRef}
-          style={{ 
-            userSelect: 'text', 
-            pointerEvents: 'auto', 
-            background: '#f8f8f8',
-            padding: '10px'
-          }}
-        >
-          <div className="flex justify-center document-container" style={{ paddingTop: "60px", paddingBottom: "60px", minHeight: '100%' }}>
-            <div 
-              style={{ 
-                userSelect: 'text', 
-                pointerEvents: 'auto', 
-                position: 'relative',
-                width: 'fit-content',
-                height: 'fit-content',
-                transformOrigin: 'top center',
-                paddingTop: '40px',
-                margin: '0 auto'
-              }} 
-              className="pdf-container"
-            >
-              <PDFViewer
-                file={pdfPath}
-                pageNumber={pageNumber}
-                onLoadSuccess={onDocumentLoadSuccess}
-                scale={scale}
-                options={pdfOptions}
-              />
-            </div>
-          </div>
-          
-          {/* Copy Button */}
-          {showCopyButton && (
-            <button
-              className="copy-text-button"
-              style={{
-                left: copyButtonPosition.x,
-                top: copyButtonPosition.y,
-              }}
-              onClick={copySelectedText}
-            >
-              Copy Text
-            </button>
-          )}
-        </div>
-
-        {/* Floating Bottom Toolbar */}
-        <div className="absolute bottom-0 left-0 w-full z-10 flex items-center justify-between bg-white/90 p-3
-                      opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300">
-          <div className="flex items-center space-x-4">
-            <span className="text-sm text-black font-medium">{formatTime(readingTime)} Reading Time</span>
-          </div>
-          <div className="flex items-center">
+        {/* Reading time and notes display at bottom */}
+        <div className="p-3 bg-white border-t">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">Reading Time: {formatTime(readingTime)}</span>
+            
+            {/* Notes display */}
             {notes.length > 0 && (
-              <div className="relative mr-4">
+              <div className="relative">
                 <button 
                   onClick={() => setNotesCollapsed(!notesCollapsed)}
                   className="flex items-center text-sm text-white font-medium bg-[#a51515] px-3 py-1.5 rounded hover:bg-[#8b1010] shadow-md"
@@ -860,8 +580,8 @@ export default function ReadingPage() {
                 </button>
                 
                 {!notesCollapsed && (
-                  <div className="absolute bottom-full right-0 mb-1 bg-white rounded-lg shadow-lg w-64">
-                    <div className="p-2 max-h-48 overflow-y-auto">
+                  <div className="absolute bottom-full right-0 mb-1 bg-white rounded-lg shadow-lg w-80 max-h-48 overflow-y-auto border">
+                    <div className="p-2">
                       {notes.map((note, index) => (
                         <div key={index} className="p-2 border-b text-sm mb-2 bg-gray-50 rounded shadow-sm text-black">
                           {note}
@@ -876,22 +596,47 @@ export default function ReadingPage() {
         </div>
       </div>
 
-      {/* Right Sidebar - Also fixed width that won't shrink */}
+      {/* Right Sidebar - Fixed width that won't shrink */}
       <div 
-        className="w-80 flex flex-col h-full bg-gray-100 border-l flex-shrink-0"
-        style={{ minWidth: "320px", maxWidth: "320px" }}
+        className="w-96 flex flex-col h-full bg-gray-100 border-l"
+        style={{ minWidth: "384px", maxWidth: "384px" }}
       >
         {/* Instructions header - ensure it doesn't shrink */}
-        <div className="bg-[#a51515] text-white p-4 w-full" style={{ minWidth: "320px" }}>
+        <div 
+          className="bg-[#a51515] text-white p-4 w-full flex-shrink-0" 
+          style={{ 
+            minWidth: "384px !important", 
+            width: "384px !important",
+            maxWidth: "384px !important",
+            boxSizing: "border-box"
+          }}
+        >
           <h3 className="font-bold text-lg">Instructions</h3>
-        </div>          {/* Instructions content - ensure it doesn't shrink */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 w-full" style={{ minWidth: "320px" }}>
-
+        </div>
+        
+        {/* Instructions content - ensure it doesn't shrink */}
+        <div 
+          className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 w-full flex-shrink-0" 
+          style={{ 
+            minWidth: "384px !important", 
+            width: "384px !important",
+            maxWidth: "384px !important",
+            boxSizing: "border-box"
+          }}
+        >
           {instructionData ? (
             <>
               {showInstructions ? (
                 /* Current Section Display - Shown after clicking Start Reading */
-                <div className="p-4 bg-white rounded-lg shadow-sm">
+                <div 
+                  className="p-4 bg-white rounded-lg shadow-sm mx-auto flex-shrink-0" 
+                  style={{
+                    width: '360px !important', 
+                    minWidth: '360px !important',
+                    maxWidth: '360px !important',
+                    boxSizing: 'border-box'
+                  }}
+                >
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-medium text-black">
                       {currentSectionKey.charAt(0).toUpperCase() + currentSectionKey.slice(1)}
@@ -931,11 +676,33 @@ export default function ReadingPage() {
                     ))}
                   </ul>
                   
-                  {/* Next/Finish button inside the instruction prompt */}
-                  <div className="mt-6">
+                  {/* Navigation buttons inside the instruction prompt */}
+                  <div className="mt-6 flex gap-2">
+                    {/* Only show Back button if not on the first instruction of the first section */}
+                    {(() => {
+                      const sectionKeys = Object.keys(instructionData.sections);
+                      const currentIndex = sectionKeys.indexOf(currentSectionKey);
+                      const isFirstSection = currentIndex === 0;
+                      const isFirstPart = currentSectionPartIndex === 0;
+                      
+                      if (isFirstSection && isFirstPart) {
+                        return <div className="w-1/3"></div>; // Empty spacer for alignment
+                      } else {
+                        return (
+                          <button 
+                            onClick={handlePrevious}
+                            className="flex-1 px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
+                          >
+                            Back
+                          </button>
+                        );
+                      }
+                    })()}
+                    
+                    {/* Next/Finish button */}
                     <button 
                       onClick={handleNext}
-                      className="w-full py-2 bg-[#191919] text-white font-medium rounded hover:bg-black transition-colors"
+                      className="flex-1 px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-black transition-colors"
                     >
                       {(() => {
                         const section = getCurrentSection();
@@ -970,17 +737,36 @@ export default function ReadingPage() {
                     // Congratulations screen after completing all sections
                     return (
                       <div className="flex flex-col items-center justify-center h-full text-center p-4">
-                        <img src="/Group 27.png" alt="ReadSmart" className="h-16 mb-4" />
                         <h3 className="text-lg font-bold text-gray-800 mb-2">Congratulations!</h3>
                         <p className="text-sm text-gray-600 mb-3">
                           You've completed all reading sections for {getTopicName(params.topic)} - {getGoalName(params.goal)} (Level {params.level})!
                         </p>
+                        <p className="text-sm text-gray-600 mb-3">
+                          <strong>Reading Time:</strong> {formatTime(readingTime)}
+                        </p>
                         <p className="text-sm text-gray-600 mb-6">
                           You are now ready to test your knowledge with a quiz.
                         </p>
-                        <div className="w-full flex justify-center">
+                        <div className="w-full flex justify-center space-x-4">
                           <button 
                             onClick={() => {
+                              // Reset to beginning of instructions
+                              if (instructionData && Object.keys(instructionData.sections).length > 0) {
+                                setCurrentSectionKey(Object.keys(instructionData.sections)[0]);
+                                setCurrentSectionPartIndex(0);
+                                setShowInstructions(true);
+                              }
+                            }}
+                            className="px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-black transition-colors"
+                            style={{minWidth: '120px'}}
+                          >
+                            Review Instructions
+                          </button>
+                          <button 
+                            onClick={() => {
+                              // Stop the reading timer
+                              setIsTimerActive(false);
+                              
                               // Clear notes when navigating to quiz
                               setNotes([]);
                               localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
@@ -991,7 +777,8 @@ export default function ReadingPage() {
                               
                               navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
                             }}
-                            className="px-6 py-3 bg-[#a51515] text-white font-medium rounded hover:bg-[#8b1010] transition-colors"
+                            className="px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-[#8b1010] transition-colors"
+                            style={{minWidth: '120px'}}
                           >
                             Take Quiz
                           </button>
@@ -1044,13 +831,19 @@ export default function ReadingPage() {
               </div>
             );
           })}
-          
-          {/* Section completion indicator if needed */}
         </div>
         
         {/* Bottom controls - only show Take Quiz button when in reading mode */}
         {showInstructions && (
-          <div className="p-4 bg-gray-100 border-t w-full" style={{ minWidth: "320px" }}>
+          <div 
+            className="p-4 bg-gray-100 border-t w-full flex-shrink-0" 
+            style={{ 
+              minWidth: "384px !important", 
+              width: "384px !important",
+              maxWidth: "384px !important",
+              boxSizing: "border-box"
+            }}
+          >
             <div className="flex justify-center">
               <button 
                 className={`px-6 py-3 text-base font-medium rounded-md shadow-md transition-colors ${
@@ -1061,6 +854,9 @@ export default function ReadingPage() {
                 disabled={!instructionData || !Object.values(completedSections).every(Boolean)}
                 onClick={() => {
                   if (instructionData && Object.values(completedSections).every(Boolean)) {
+                    // Stop the reading timer
+                    setIsTimerActive(false);
+                    
                     // Clear notes when navigating to quiz
                     setNotes([]);
                     localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
@@ -1172,15 +968,11 @@ export default function ReadingPage() {
                 onClick={() => setShowReferencesModal(false)}
               >
                 Close
-                </button>
+              </button>
             </div>
           </div>
         </div>
       )}
-
-      {/* Notes list moved to bottom toolbar */}
     </div>
   );
 }
-
-

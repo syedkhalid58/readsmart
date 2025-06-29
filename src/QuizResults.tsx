@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { LevelProgressContext } from "./LevelProgressContext";
+import cartoonBoy from './assets/image1.png';
 
 interface QuestionData {
     question: string;
@@ -8,6 +9,7 @@ interface QuestionData {
     correctIndex: number;
     reason: string;
     skill_name: string;
+    hint: string;
     missed_reason: string;
     correct_explanation: string;
 }
@@ -71,6 +73,56 @@ export default function QuizResults({
         }
     });
 
+    // Helper function to get PDF path based on topic, goal, and level
+    const getPdfPath = (topic: string, goal: string, level: string): string => {
+        // Map goal names to purpose numbers
+        const goalToPurpose: { [key: string]: string } = {
+            'explore': '1',
+            'literature': '2'
+        };
+        
+        // Map topic names to topic numbers
+        const topicToNumber: { [key: string]: string } = {
+            'srl': '1'
+        };
+        
+        const purposeNumber = goalToPurpose[goal] || '1';
+        const topicNumber = topicToNumber[topic] || '1';
+        
+        // Default to paper1.pdf, but could be expanded based on the mapping
+        if (topicNumber === '1' && purposeNumber === '1') {
+            return '/paper1.pdf';
+        } else if (topicNumber === '1' && purposeNumber === '2') {
+            return '/paper2.pdf';
+        }
+        
+        return '/sample-research-paper.pdf'; // fallback
+    };
+
+    // Helper function to get user-friendly topic name
+    const getTopicName = (topicCode: string): string => {
+        switch (topicCode) {
+            case 'srl':
+                return 'Self-Regulated Learning';
+            case 'mcl':
+                return 'Metacognitive Learning';
+            default:
+                return topicCode.charAt(0).toUpperCase() + topicCode.slice(1);
+        }
+    };
+
+    // Helper function to get user-friendly goal name
+    const getGoalName = (goalCode: string): string => {
+        switch (goalCode) {
+            case 'explore':
+                return 'Explore a New Topic';
+            case 'literature':
+                return 'Literature Review';
+            default:
+                return goalCode.charAt(0).toUpperCase() + goalCode.slice(1);
+        }
+    };
+
     return (
         <div className="flex h-screen font-sans text-black">
             {/* Left Sidebar */}
@@ -86,7 +138,7 @@ export default function QuizResults({
                             This short quiz checks if you’ve understood the purpose, process,
                             and design described in the Methods section.
                             <br />
-                            Skim back to Section 4 if you’re unsure — focus on headings and
+                            Skim back to Section 4 if you’re unsure, focus on headings and
                             steps!
                         </p>
                     </div>
@@ -111,7 +163,7 @@ export default function QuizResults({
             <main className="w-[100%] bg-[#FFFCF8] p-10  flex flex-col overflow-auto">
 
                 <h1 className="text-3xl font-extrabold mb-4">
-                    Quiz: {quizTitle}
+                    Quiz Results: {getTopicName(topic)} - {getGoalName(purpose)} (Level {level})
                 </h1>
                 <div className="w-full gap-4 flex justify-between h-screen">
                     <div className="w-full flex flex-col ">

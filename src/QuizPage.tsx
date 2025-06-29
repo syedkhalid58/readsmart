@@ -79,9 +79,9 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
       <aside className="w-[30%] shrink-0 bg-[#a51515] text-white flex flex-col justify-between p-10 Quiz_side_bar">
         <div>
           <div className="mb-6">
-            <div className="text-xl font-bold mb-1 flex items-center gap-2">
-              <img src="/logo.svg" alt="ReadSmart Logo" className="w-8 h-8" />
-        
+            {/* Logo - updated with new image */}
+            <div className="flex items-center mb-1">
+              <img src="/Group 27.png" alt="ReadSmart Logo" className="h-8 mr-1" />
             </div>
           </div>
           <div>
@@ -136,9 +136,15 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
           <p className="text-xl font-medium mb-10">{currentQuestion.question}</p>
           {showHint && (
             <div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-900 p-4 rounded mb-6">
-              <p className="text-sm italic">
+              <p className="text-sm italic mb-3">
                 Hint: {currentQuestion.hint}
               </p>
+              <button
+                onClick={() => window.open('/sample-research-paper.pdf', '_blank')}
+                className="text-xs bg-[#a51515] text-white px-3 py-1 rounded hover:bg-[#8b1010] transition-colors"
+              >
+                📄 Review Paper
+              </button>
             </div>
           )}
           <ul className="space-y-4 mt-6 mb-10">

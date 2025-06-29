@@ -1,82 +1,80 @@
-const dummyQuizData = [
+[
   {
-    question: "What is the main purpose of the MetaTutor system?",
-    options: [
-      "To teach students programming skills",
-      "To help students learn about the human circulatory system while practicing self-regulated learning",
-      "To provide automated grading for biology exams",
-      "To simulate virtual reality environments for learning"
+    "question": "What is MetaTutor primarily designed to support?",
+    "options": [
+      "Learning programming through virtual simulations",
+      "Improving memory through repetition",
+      "Helping students explore science content while practicing how to manage their learning",
+      "Assessing students' biology knowledge through exams"
     ],
-    correctIndex: 2,
-    reason: "MetaTutor is designed to teach students about the human circulatory system while scaffolding their self-regulated learning (SRL) skills.",
-    skill_name: "System Purpose",
-    hint: "See page 2, first paragraph of the Introduction, for MetaTutor’s focus on the circulatory system and SRL."
+    "correctIndex": 2,
+    "reason": "MetaTutor is designed to support students' self-regulated learning while they study the human circulatory system.",
+    "skill_name": "System Purpose",
+    "hint": "See the 'Getting Started' and 'Introduction' sections, especially page 2 where the system's goal is introduced."
   },
   {
-    question: "What theoretical model guides the design of MetaTutor?",
-    options: [
-      "Winne and Hadwin’s Information Processing Theory of SRL",
-      "Behaviorist learning theory",
-      "Social learning theory",
-      "Constructivist theory of motivation"
+    "question": "Which phrase best describes 'multimodal data' as used in the MetaTutor system?",
+    "options": [
+      "Switching between text and video lessons",
+      "Tracking different types of data such as eye movements, facial expressions, and quizzes",
+      "Allowing multiple users to learn at the same time",
+      "Using both text and images to explain a concept"
     ],
-    correctIndex: 1,
-    reason: "MetaTutor’s design is based on Winne and Hadwin’s Information Processing Theory (IPT) of SRL, which outlines four cyclical phases of learning.",
-    skill_name: "Theoretical Frameworks",
-    hint: "Page 2, under Introduction, mentions Winne and Hadwin’s SRL model."
+    "correctIndex": 1,
+    "reason": "Multimodal data in MetaTutor refers to the use of various tools like eye tracking, facial expressions, and quizzes to monitor learning.",
+    "skill_name": "Understanding Key Terms",
+    "hint": "Check the 'System Design & Methods' section (pages 3–6) for examples of data collection tools."
   },
   {
-    question: "What role does Pam the Planner play in MetaTutor?",
-    options: [
-      "Helps students navigate the system interface",
-      "Provides feedback on quiz performance",
-      "Guides students in setting appropriate sub-goals",
-      "Encourages students to summarize content"
+    "question": "What is the role of Pam the Planner in the MetaTutor system?",
+    "options": [
+      "Assists with note-taking and drawing conclusions",
+      "Provides quiz feedback and tracks test results",
+      "Helps set learning goals and activate prior knowledge",
+      "Corrects students’ mistakes during quizzes"
     ],
-    correctIndex: 3,
-    reason: "Pam the Planner guides students in setting sub-goals by activating prior knowledge and coordinating learning objectives.",
-    skill_name: "Pedagogical Agents",
-    hint: "Page 6 describes the roles of the four pedagogical agents, including Pam the Planner."
+    "correctIndex": 2,
+    "reason": "Pam guides students in setting sub-goals and helps activate prior knowledge for better learning outcomes.",
+    "skill_name": "Pedagogical Agents",
+    "hint": "See the 'System Design & Methods' section (pages 3–6), which describes the different pedagogical agents."
   },
   {
-    question: "How does MetaTutor’s adaptive scaffolding condition differ from the no-scaffolding condition?",
-    options: [
-      "It provides virtual reality simulations",
-      "It removes the SRL palette from the interface",
-      "It limits the time students can spend on each page",
-      "It prompts students to use learning strategies and gives feedback"
+    "question": "Which learning strategy was studied and found to sometimes be less helpful for low prior knowledge learners?",
+    "options": [
+      "Time estimation",
+      "Note-taking",
+      "Mind mapping",
+      "Drawing diagrams"
     ],
-    correctIndex: 4,
-    reason: "In the adaptive scaffolding condition, pedagogical agents prompt students to use learning strategies and provide feedback, unlike the no-scaffolding condition.",
-    skill_name: "Experimental Conditions",
-    hint: "Page 3 explains the two experimental conditions: adaptive scaffolding vs. no scaffolding."
+    "correctIndex": 1,
+    "reason": "Low prior knowledge students often took shallow notes, copying content verbatim rather than creating deep summaries.",
+    "skill_name": "Cognitive Strategies",
+    "hint": "See the 'SRL Strategies and Findings' section (pages 7–9), especially the part about note-taking behaviors."
   },
   {
-    question: "What is one way MetaTutor collects data about students’ learning processes?",
-    options: [
-      "By tracking eye movements with an eye tracker",
-      "By recording students’ spoken answers",
-      "By analyzing students’ handwritten notes",
-      "By monitoring students’ keyboard typing speed"
+    "question": "What is one benefit of adaptive scaffolding in MetaTutor compared to no scaffolding?",
+    "options": [
+      "It removes distractions from the interface",
+      "It gives learners fewer tasks to complete",
+      "It prompts learners to use strategies and gives them feedback",
+      "It limits how long learners can stay on a topic"
     ],
-    correctIndex: 1,
-    reason: "MetaTutor uses multimodal data, including eye tracking, to capture students’ learning processes like attention to content.",
-    skill_name: "Data Collection Methods",
-    hint: "Page 3 mentions eye tracking as part of the multimodal data collected."
+    "correctIndex": 2,
+    "reason": "In adaptive scaffolding, pedagogical agents help students by prompting learning strategies and offering feedback.",
+    "skill_name": "Experimental Conditions",
+    "hint": "Refer to the 'System Design & Methods' section (pages 3–6) for a comparison of scaffolding vs. no scaffolding conditions."
   },
   {
-    question: "What did research find about note-taking in MetaTutor for students with low prior knowledge?",
-    options: [
-      "They took fewer notes than high prior knowledge students",
-      "They spent more time on note-taking, often copying content verbatim",
-      "They used note-taking to create deep connections with content",
-      "They avoided note-taking entirely"
+    "question": "What did researchers observe about students with high prior knowledge when using MetaTutor?",
+    "options": [
+      "They ignored most of the system's suggestions",
+      "They used learning strategies like summarizing and goal-setting more often",
+      "They completed the session faster but learned less",
+      "They were less engaged than students with low prior knowledge"
     ],
-    correctIndex: 2,
-    reason: "Students with low prior knowledge spent more time on note-taking, often producing shallow, verbatim copies that were less effective for learning.",
-    skill_name: "Cognitive Strategies",
-    hint: "Page 7, under Note-Taking, discusses findings from Trevors et al. (2014) about note-taking behaviors."
+    "correctIndex": 1,
+    "reason": "High prior knowledge students made more effective use of strategies like summarizing and setting goals.",
+    "skill_name": "Learner Differences",
+    "hint": "Check the 'SRL Strategies and Findings' section (pages 7–9) for details about learner differences in strategy use."
   }
-];
-
-export default dummyQuizData;
+]

@@ -3,92 +3,160 @@
     "title": "From Design to Implementation to Practice a Learning by Teaching System: Betty's Brain",
     "total_pages": 15,
     "sections": {
-        "title": {
-            "start_page": 1,
-            "end_page": 1,
-            "read_instructions_bullets": [
-                [
-                "Examine the title to identify the focus on Betty's Brain, a system using the learning-by-teaching paradigm, to position it within educational technology literature.",
-                "Highlight keywords like 'Learning by Teaching' and 'Betty's Brain' to note the paper’s emphasis on student-driven pedagogy, relevant for reviewing SRL systems."
-                ],
-                [
-                "Note the phrase 'From Design to Implementation to Practice' to anticipate a comprehensive review of the system’s evolution, ideal for contextualizing in a literature review."
-                ]
-            ]
-        },
-        "introduction": {
-            "start_page": 1,
-            "end_page": 2,
-            "read_instructions_bullets": [
-                [
-                    "Read the first paragraph on page 1 to understand the research problem: how to foster active and independent science learning through teaching a virtual agent.",
-                    "Identify the research gap on page 1: limited understanding of how learning-by-teaching systems support complex tasks like causal modeling, key for your literature review."
-                ],
-                [
-                    "Locate the objectives on pages 1–2, which include reviewing a decade of Betty’s Brain research and addressing student challenges, to frame the paper’s scope in your review.",
-                    "Note the main contribution on page 1: a synthesis of Betty’s Brain’s development and classroom findings, useful for comparing with other SRL systems in your review."
-                ],
-                [
-                    "Analyze how Betty’s Brain differs from prior work (page 2) by requiring students to explicitly teach a virtual agent, a unique approach to discuss in your literature review.",
-                    "Review the structure outlined on page 2 to organize your review, noting sections on the original system, classroom studies, redesign, and future research directions."
-                ]
-            ]
-        },
-        "method": {
-            "start_page": 2,
-            "end_page": 6,
-            "read_instructions_bullets": [
-                [
-                    "Study the methodology on pages 2–3 to understand Betty’s Brain’s design, where students create causal maps to teach science topics, for comparison with other intelligent tutoring systems.",
-                    "Analyze Figure 1 (page 4) to evaluate the interface’s role in facilitating student interaction with causal maps and pedagogical agents, a point to highlight in your review."
-                ],
-                [
-                    "Identify key technical contributions (pages 2–3): the use of pedagogical agents (Betty and Mr. Davis) for feedback, to contrast with other systems’ scaffolding methods.",
-                    "Examine the classroom study setup (page 5) and evaluation metrics, like learning gains and map accuracy, to assess methodological rigor for your literature review."
-                ]
-            ]
-        },
-        "redesigned_system": {
-            "start_page": 6,
-            "end_page": 8,
-            "read_instructions_bullets": [
-                [
-                    "Read the redesigned system section (page 6) to contextualize Betty’s Brain as an open-ended learning environment (OELE), relevant for discussing learner-centered systems in your review.",
-                    "Study Figure 2 (page 7) to analyze the hierarchical task model, which categorizes tasks like information seeking and solution assessment, for comparison with other OELE frameworks."
-                ],
-                [
-                    "Evaluate the redesigned quiz interface (page 8, Figure 3) to understand how it enhances error detection, a feature to compare with other systems’ feedback mechanisms.",
-                    "Explore coherence analysis (CA) on page 8 to note its role in tracking student behaviors, a methodological advancement to discuss in your literature review."
-                ]
-            ]
-        },
-        "coherence_analysis": {
-            "start_page": 8,
-            "end_page": 10,
-            "read_instructions_bullets": [
-                [
-                    "Analyze the coherence analysis (CA) section (pages 8–9) to understand how it measures student problem-solving through metrics like supported edits, for methodological insights in your review.",
-                    "Review Table 1 (page 10) to compare behavior profiles (e.g., ‘Engaged Efficient’ vs. ‘Confused Guessers’) and their implications for SRL research in your literature review."
-                ],
-                [
-                    "Focus on CA findings (page 10) that link metrics to learning gains, to evaluate the paper’s contribution to data-driven educational research.",
-                    "Consider the challenges of Cluster 3 and 4 students (page 10) to discuss limitations and gaps in scaffolding strategies for your review."
-                ]
-            ]
-        },
-        "reflections_future_directions": {
-            "start_page": 11,
-            "end_page": 12,
-            "read_instructions_bullets": [
-                [
-                    "Read the reflections (page 11) to synthesize how Betty’s Brain advances independent learning, a key point for your review’s discussion of learning-by-teaching systems.",
-                    "Note the limitation (page 11) that 77% of feedback was ignored, to address challenges in scaffolding effectiveness when comparing to other systems."
-                ],
-                [
-                    "Examine future directions (page 12), such as integrating CA with sequence mining and affect detectors, to identify research gaps for your literature review.",
-                    "Highlight the application of science models to real-world problems (page 12), like carbon footprint reduction, to discuss practical implications in your review."
-                ]
-            ]
-        }
-    }
+        "Getting Reoriented": {
+    "start_page": 1,
+    "end_page": 1,
+    "read_instructions_bullets": [
+      [
+        "👋 Welcome back! You're now moving to a new system: *Betty’s Brain*. The title tells you this paper is also a long-term project, just like MetaTutor, so expect synthesis and design insights, not just a single study."
+      ],
+      [
+        "📄 Skim the abstract. This time, read for structure: what are the main ingredients of their system (e.g., learning by teaching, adaptive scaffolding)?",
+        "Underline or highlight keywords like 'learning by teaching', 'adaptive scaffolding', 'pedagogical agents', or 'student behaviors'."
+      ],
+      [
+        "📌 Since you're building a review, create a new tracker entry. Add the paper’s title, authors (Biswas et al.), year (2015), and tags like 'learning by teaching', 'Betty’s Brain', 'adaptive scaffolding', and 'OELE'."
+      ],
+      [
+        "🧠 Write a 1–2 sentence description of what this system aims to do. Compare it *internally*, what challenges do they mention (e.g., student difficulty with modeling)?"
+      ],
+      [
+        "🔍 The phrase 'learning by teaching' is crucial here. Make a note that this is a shift from intelligent tutors *to the student acting as a teacher*. It's a different learning model than MetaTutor, flag that concept for future synthesis."
+      ],
+      [
+        "📖 Note that the abstract reflects on both what worked and what was hard. You're now skilled enough to separate those threads. Create two sub-notes: one for key outcomes, and another for system limitations or student challenges."
+      ],
+      [
+        "💬 Last sentence check: it mentions moving toward more adaptive scaffolding. That’s your clue for where the research is heading. Note this as a theme to track throughout the paper: *'How does this system evolve to support students better?'*"
+      ],
+      [
+        "❓ Optional: Write one deeper curiosity question, like: *'How do students interact differently when they’re teaching an agent versus being tutored by one?'*"
+      ]
+    ]
+  },
+   "Focused Introduction Pass": {
+    "start_page": 1,
+    "end_page": 2,
+    "read_instructions_bullets": [
+      [
+        "🧭 You’ve already seen how MetaTutor uses agents to support SRL, now you're meeting a system where the *student is the teacher*. That’s a big shift. Read only the **first full column** on page 1 to orient to this concept."
+      ],
+      [
+        "📌 Highlight the idea of **'learning by teaching'**. This paper traces how that paradigm evolved into a system called *Betty’s Brain*. This isn’t background theory for beginners, this is a *research program origin story*. Note it as such."
+      ],
+      [
+        "⛔️ SKIP the citations to Palincsar, Vygotsky, etc., unless you see a reference framed with a system-specific insight. You already encountered social-constructivist framing in Level 1."
+      ],
+      [
+        "🔁 Pay attention when they start describing the *design rationale* for Betty’s Brain, especially the terms: 'shared representation', 'shared responsibility', and 'visual causal maps'.",
+        "These are not just theoretical—they shape the student interface. Note them down as **design principles** in your tracker."
+      ],
+      [
+        "💡 There's a moment when they describe how students observe Betty’s reasoning. That’s similar to **SRL reflection** in MetaTutor but through *agent logic tracing*. Make a side-note: *'Metacognition via agent error observation'*."
+      ],
+      [
+        "📉 STOP reading at the end of the paragraph that ends with 'protects students’ egos from the psychological ramifications of failure.'",
+        "The next paragraphs rehash early system interface details that are better understood through visual or method sections later."
+      ],
+      [
+        "✏️ Summary Task: In your tracker under 'Core Idea', write one sentence: *'Betty’s Brain flips the SRL model, students teach the agent by building visual models, observe her reasoning, and refine through feedback.'*"
+      ]
+    ]
+  },
+     "Transition to Real-World Use": {
+    "start_page": 3,
+    "end_page": 4,
+    "read_instructions_bullets": [
+      [
+        "🏫 This section explains what happened when Betty’s Brain was deployed in actual classrooms. This is where research meets messy reality, read carefully from the heading *'Transition into the Classroom'* to the end of page 4."
+      ],
+      [
+        "📌 Take notes on **key classroom findings**: high variability in student success, common confusion, and frustration. Add a subheading in your tracker: *'Challenges in Scaling'*."
+      ],
+      [
+        "🔍 Highlight this contrast: in lab studies, students improved; but in classrooms, many failed to even make progress. This indicates limits in student **self-direction** without external support."
+      ],
+      [
+        "🧠 Tag the idea: *'SRL readiness mismatch'*. Many students didn’t know how to turn quiz feedback into productive model changes. This echoes prior-knowledge gaps from Level 1, but here the **task structure itself** is harder."
+      ],
+      [
+        "⚠️ Key term: *'students struggled to identify causal relations in text and map them'.* Note this under a heading: *'Cognitive translation bottleneck'*."
+      ],
+      [
+        "📊 The paper gives numbers: in one study, 18/40 made little progress. This is rare granularity, record it to contrast with later papers or MetaTutor results."
+      ],
+      [
+        "💬 Write a short note: *'Betty’s Brain revealed what happens when open-ended tools are given to underprepared learners without enough in-the-moment scaffolding.'* This theme will recur."
+      ],
+      [
+        "⛔️ SKIP the detailed statistical references to HMMs, sequence mining, and citations like Kinnebrew et al. for now. You'll revisit those if needed in methods-heavy comparisons."
+      ]
+    ]
+  },
+"System Redesign & Task Modeling": {
+    "start_page": 5,
+    "end_page": 7,
+    "read_instructions_bullets": [
+      [
+        "🛠️ This section shows how the authors redesigned Betty’s Brain based on classroom struggles. Read from *'The Re-Designed Betty’s Brain'* through page 7. This is foundational for understanding OELEs."
+      ],
+      [
+        "📌 Note the system is now explicitly framed as an **Open-Ended Learning Environment (OELE)**. Highlight that, it reframes Betty’s Brain from 'learning-by-teaching tool' to a general problem-solving framework."
+      ],
+      [
+        "📐 Focus on their **hierarchical task model**: three layers (task type, system-specific task, interface element). Write a structured note like:",
+        "- Task Type: e.g., solution refinement",
+        "- System Task: e.g., edit causal map",
+        "- Interface: e.g., map builder UI"
+      ]
+      ,
+      [
+        "🔄 Pay attention to how they link this model to student failure modes: students who don’t know how to quiz, or can’t read feedback, fail not due to content but due to **task sequencing breakdowns**. Note this under *'OELE failure pathways'*."
+      ],
+      [
+        "🧠 Key insight: the system redesign narrows focus per interface (reading, editing, or quizzing) to better track student intent and attention. This is a design reaction to noisy logs."
+      ],
+      [
+        "🔍 If you’re tracking cross-system strategies, note: MetaTutor gave **adaptive prompts**, Betty’s Brain redesign goes toward **structural UI constraints** + modeling coherence."
+      ],
+      [
+        "📌 Add a tag for **'task model-driven design'** and **'interface-level scaffolding'**, these are useful when later comparing system strategies."
+      ]
+    ]
+  }, 
+  "Lessons, Metrics, and Future Paths": {
+    "start_page": 7,
+    "end_page": 9,
+    "read_instructions_bullets": [
+      [
+        "📍 This is the final section, read from *'Reflections and Future Directions'* through to the end of page 9. You're now looking for high-level takeaways, innovations, and open problems."
+      ],
+      [
+        "📊 Core idea: they introduce **Coherence Analysis (CA)**, a novel behavioral analysis framework.",
+        "Note how it shifts the focus from content mastery to **process quality**: e.g., unsupported edits, disengagement time, and 'used potential'."
+      ],
+      [
+        "🧠 These metrics expose not just *what* students did, but *how strategically* they acted. That’s huge for any future system comparison. Track this under **'process-oriented metrics'**."
+      ],
+      [
+        "🔍 Flag the idea of **'cluster profiles'**, e.g., *Engaged/Efficient*, *Confused Guessers*. This gives you language to describe learner archetypes across systems."
+      ],
+      [
+        "💬 Key reflective point: CA explains *why* students with similar scores might have very different paths. That’s important for understanding **strategy diversity**, tag it."
+      ],
+      [
+        "📚 Note: they suggest CA could be useful to **teachers**, not just researchers. This bridges SRL analytics into real-world use, track under *'teacher-facing tools'*."
+      ],
+      [
+        "🚀 For future work, they plan to: (1) combine CA with sequence mining; (2) track students over time; (3) integrate affect detection; (4) connect models to real-world scenarios.",
+        "Record these under a subheading: *'Future Directions (Betty)'*."
+      ],
+      [
+        "🎓 Write a 2–3 sentence reflection: *What does Betty’s Brain contribute that MetaTutor didn’t?* Focus on modeling, open-endedness, and behavioral clustering."
+      ]
+    ]
+  }
+
+
+}
 }
