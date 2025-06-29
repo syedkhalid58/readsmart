@@ -10,6 +10,7 @@ import {
   FaInfoCircle,
   FaQuoteRight
 } from "react-icons/fa";
+import GuidedTour from "./GuidedTour";
 
 // Define interfaces for dynamic content
 interface SectionData {
@@ -29,17 +30,39 @@ interface InstructionData {
 
 // Helper function to format text with bold
 const formatTextWithBold = (text: string): React.ReactNode => {
-  if (!text.includes('**')) return text;
+  if (!text.includes('**') && !text.includes('*')) return text;
   
-  const parts = text.split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, index) => {
+  // First handle double asterisks (**text**)
+  let parts = text.split(/(\*\*.*?\*\*)/g);
+  let processedParts = parts.map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       // Remove the ** markers and wrap the text in a strong tag
       const boldText = part.substring(2, part.length - 2);
-      return <strong key={index}>{boldText}</strong>;
+      return <strong key={`double-${index}`}>{boldText}</strong>;
     }
     return part;
   });
+  
+  // Then handle single asterisks (*text*) in the remaining text parts
+  const finalParts: React.ReactNode[] = [];
+  processedParts.forEach((part, partIndex) => {
+    if (typeof part === 'string' && part.includes('*')) {
+      // Split by single asterisks, but avoid splitting already processed double asterisks
+      const singleParts = part.split(/(\*[^*]+?\*)/g);
+      singleParts.forEach((singlePart, singleIndex) => {
+        if (singlePart.startsWith('*') && singlePart.endsWith('*') && singlePart.length > 2) {
+          const boldText = singlePart.substring(1, singlePart.length - 1);
+          finalParts.push(<strong key={`single-${partIndex}-${singleIndex}`}>{boldText}</strong>);
+        } else if (singlePart) {
+          finalParts.push(singlePart);
+        }
+      });
+    } else {
+      finalParts.push(part);
+    }
+  });
+  
+  return finalParts.length > 1 ? finalParts : finalParts[0] || text;
 };
 
 // Format time in HH:MM:SS
@@ -109,6 +132,9 @@ export default function ReadingPage() {
   const [newReference, setNewReference] = useState<{paper: string, author: string, year: string}>({
     paper: "", author: "", year: ""
   });
+
+  // Guided tour state
+  const [showGuidedTour, setShowGuidedTour] = useState<boolean>(false);
 
   // Function to toggle note modal visibility
   const toggleNoteModal = () => {
@@ -374,6 +400,29 @@ export default function ReadingPage() {
     }
   }, [completedSections, instructionData, isTimerActive]);
 
+  // Check if guided tour should be shown for first-time users
+  useEffect(() => {
+    const hasSeenTour = localStorage.getItem('readsmart-guided-tour-seen');
+    if (!hasSeenTour && params.topic && params.goal && params.level && instructionData) {
+      // Show the tour after a short delay to let the page load completely
+      const timer = setTimeout(() => {
+        setShowGuidedTour(true);
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [params.topic, params.goal, params.level, instructionData]);
+
+  // Guided tour handlers
+  const handleTourComplete = () => {
+    setShowGuidedTour(false);
+    localStorage.setItem('readsmart-guided-tour-seen', 'true');
+  };
+
+  const handleTourSkip = () => {
+    setShowGuidedTour(false);
+    localStorage.setItem('readsmart-guided-tour-seen', 'true');
+  };
+
   return (
     <div className="fixed inset-0 flex bg-white" style={{ overflow: 'hidden' }}>
       {/* Left Sidebar - Fixed width that won't shrink */}
@@ -439,6 +488,7 @@ export default function ReadingPage() {
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={() => window.open('https://translate.google.com/', '_blank')}
                 title="Open Google Translate"
+                data-tour="translate"
               />
               <span className="text-[10px] mt-1">Translate</span>
             </div>
@@ -448,6 +498,7 @@ export default function ReadingPage() {
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={() => window.open('https://chat.openai.com/', '_blank')}
                 title="Open ChatGPT"
+                data-tour="chatgpt"
               />
               <span className="text-[10px] mt-1">AI Chat</span>
             </div>
@@ -457,6 +508,7 @@ export default function ReadingPage() {
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={() => window.print()}
                 title="Print Page"
+                data-tour="print"
               />
               <span className="text-[10px] mt-1">Print</span>
             </div>
@@ -466,6 +518,7 @@ export default function ReadingPage() {
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={() => window.open('https://scholar.google.com/', '_blank')}
                 title="Open Google Scholar"
+                data-tour="scholar"
               />
               <span className="text-[10px] mt-1">Scholar</span>
             </div>
@@ -475,6 +528,7 @@ export default function ReadingPage() {
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
                 onClick={toggleNoteModal}
                 title="Add Notes"
+                data-tour="notes-tool"
               />
               <span className="text-[10px] mt-1">Notes</span>
             </div>
@@ -488,6 +542,7 @@ export default function ReadingPage() {
                   }
                 }}
                 title={params.goal === 'literature' ? "Track References" : "Only available in Literature Review mode"}
+                data-tour="references"
               />
               <span className="text-[10px] mt-1">References</span>
             </div>
@@ -495,10 +550,19 @@ export default function ReadingPage() {
             <div className="flex flex-col items-center">
               <FaInfoCircle 
                 className="w-6 h-6 mx-auto cursor-pointer hover:text-yellow-300" 
-                onClick={() => alert("ReadSmart v1.0\nHelps you read research papers more effectively.")}
-                title="About ReadSmart"
+                onClick={() => {
+                  // Show option to restart tour or go to help
+                  const choice = window.confirm("ReadSmart v1.0\nHelps you read research papers more effectively.\n\nClick 'OK' to restart the guided tour, or 'Cancel' to go to the help page.");
+                  if (choice) {
+                    localStorage.removeItem('readsmart-guided-tour-seen');
+                    setShowGuidedTour(true);
+                  } else {
+                    navigate('/help');
+                  }
+                }}
+                title="About ReadSmart / Help"
               />
-              <span className="text-[10px] mt-1">About</span>
+              <span className="text-[10px] mt-1">Help</span>
             </div>
           </div>
         </div>
@@ -561,55 +625,62 @@ export default function ReadingPage() {
 
       {/* Main PDF Area - Simple embedded PDF */}
       <div 
-        className="flex-1 flex flex-col h-full relative bg-gray-50"
+        className="flex-1 flex flex-col h-full relative bg-gray-50 pdf-container"
       >
         {/* Simple PDF Embed */}
         <div className="flex-1 h-full w-full p-4">
           <embed
-            src={pdfPath}
+            src={`${pdfPath}#zoom=100&view=FitH`}
             type="application/pdf"
             width="100%"
             height="100%"
             className="border rounded shadow-lg"
+            style={{ zoom: 1 }}
           />
         </div>
 
         {/* Reading time and notes display at bottom */}
         <div className="p-3 bg-white border-t">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-600">Reading Time: {formatTime(readingTime)}</span>
+            <span className="text-sm text-gray-600" data-tour="timer">Reading Time: {formatTime(readingTime)}</span>
             
-            {/* Notes display */}
-            {notes.length > 0 && (
-              <div className="relative">
-                <button 
-                  onClick={() => setNotesCollapsed(!notesCollapsed)}
-                  className="flex items-center text-sm text-white font-medium bg-[#a51515] px-3 py-1.5 rounded hover:bg-[#8b1010] shadow-md"
-                >
-                  <span>Notes ({notes.length})</span>
-                  <span className="ml-1">{notesCollapsed ? '▼' : '▲'}</span>
-                </button>
-                
-                {!notesCollapsed && (
-                  <div className="absolute bottom-full right-0 mb-1 bg-white rounded-lg shadow-lg w-80 max-h-48 overflow-y-auto border">
-                    <div className="p-2">
-                      {notes.map((note, index) => (
-                        <div key={index} className="p-2 border-b text-sm mb-2 bg-gray-50 rounded shadow-sm text-black">
-                          {note}
-                        </div>
-                      ))}
+            {/* Notes display - Always show the notes area for tour */}
+            <div className="relative" data-tour="notes">
+              {notes.length > 0 ? (
+                <>
+                  <button 
+                    onClick={() => setNotesCollapsed(!notesCollapsed)}
+                    className="flex items-center text-sm text-white font-medium bg-[#a51515] px-3 py-1.5 rounded hover:bg-[#8b1010] shadow-md"
+                  >
+                    <span>Notes ({notes.length})</span>
+                    <span className="ml-1">{notesCollapsed ? '▼' : '▲'}</span>
+                  </button>
+                  
+                  {!notesCollapsed && (
+                    <div className="absolute bottom-full right-0 mb-1 bg-white rounded-lg shadow-lg w-80 max-h-48 overflow-y-auto border">
+                      <div className="p-2">
+                        {notes.map((note, index) => (
+                          <div key={index} className="p-2 border-b text-sm mb-2 bg-gray-50 rounded shadow-sm text-black">
+                            {note}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            )}
+                  )}
+                </>
+              ) : (
+                <div className="text-sm text-gray-500">
+                  No notes yet - click the Notes tool to add some!
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Right Sidebar - Fixed width that won't shrink */}
       <div 
-        className="w-96 flex flex-col h-full bg-gray-100 border-l"
+        className="w-96 flex flex-col h-full bg-gray-100 border-l instructions-panel"
         style={{ minWidth: "384px", maxWidth: "384px" }}
       >
         {/* Instructions header - ensure it doesn't shrink */}
@@ -702,7 +773,7 @@ export default function ReadingPage() {
                         return (
                           <button 
                             onClick={handlePrevious}
-                            className="flex-1 px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
+                            className="flex-1 px-4 py-1 border border-black bg-black text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
                           >
                             Back
                           </button>
@@ -713,7 +784,7 @@ export default function ReadingPage() {
                     {/* Next/Finish button */}
                     <button 
                       onClick={handleNext}
-                      className="flex-1 px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-black transition-colors"
+                      className="flex-1 px-4 py-1 border border-black bg-black text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
                     >
                       {(() => {
                         const section = getCurrentSection();
@@ -768,12 +839,11 @@ export default function ReadingPage() {
                                 setShowInstructions(true);
                               }
                             }}
-                            className="px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-black transition-colors"
+                            className="px-4 py-1 border border-black bg-black text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
                             style={{minWidth: '120px'}}
                           >
                             Review Instructions
-                          </button>
-                          <button 
+                          </button>                          <button
                             onClick={() => {
                               // Stop the reading timer
                               setIsTimerActive(false);
@@ -788,8 +858,9 @@ export default function ReadingPage() {
                               
                               navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
                             }}
-                            className="px-4 py-1 border border-black bg-gray-900 text-white font-medium rounded text-base hover:bg-[#8b1010] transition-colors"
+                            className="px-4 py-1 border border-black bg-black text-white font-medium rounded text-base hover:bg-gray-800 transition-colors"
                             style={{minWidth: '120px'}}
+                            data-tour="quiz-button"
                           >
                             Take Quiz
                           </button>
@@ -807,7 +878,7 @@ export default function ReadingPage() {
                         </p>
                         <button 
                           onClick={startReading}
-                          className="px-6 py-3 bg-[#a51515] text-white font-medium rounded hover:bg-[#8b1010] transition-colors"
+                          className="px-6 py-3 bg-black text-white font-medium rounded hover:bg-gray-800 transition-colors"
                         >
                           Start Reading
                         </button>
@@ -984,6 +1055,13 @@ export default function ReadingPage() {
           </div>
         </div>
       )}
+
+      {/* Guided Tour Component */}
+      <GuidedTour 
+        isVisible={showGuidedTour}
+        onComplete={handleTourComplete}
+        onSkip={handleTourSkip}
+      />
     </div>
   );
 }

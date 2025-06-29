@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-ro
 import Homepage from "./Homepage";
 import ReadingPage from "./ReadingPage";
 import QuizPage from "./QuizPage";
+import HelpPage from "./HelpPage";
 import SimplePDFTest from "./SimplePDFTest";
 import { LevelProgressProvider } from "./LevelProgressContext";
 
@@ -105,6 +106,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/reading" element={<ReadingPage />} />
+          <Route path="/help" element={<HelpPage />} />
           <Route path="/test-pdf" element={<SimplePDFTest />} />
           <Route path="/quiz" element={<QuizRoute />} />
         </Routes>

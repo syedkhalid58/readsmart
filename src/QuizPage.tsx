@@ -138,12 +138,18 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
           <div className="text-sm font-bold mb-2">Tools</div>
           <button
             onClick={() => setShowHint((prev) => !prev)}
-            className="w-full py-2 mb-2 bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-medium rounded transition-colors flex items-center justify-center"
+            className="w-full py-2 mb-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded transition-colors flex items-center justify-center"
           >
             💡 {showHint ? "Hide Hint" : "Show Hint"}
           </button>
           <button
-            className="w-full py-2 bg-[#191919] text-white font-medium rounded hover:bg-black transition-colors flex items-center justify-center text-sm"
+            className="w-full py-2 mb-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded transition-colors flex items-center justify-center"
+            onClick={() => navigate('/help')}
+          >
+            ❓ Help
+          </button>
+          <button
+            className="w-full py-2 bg-black text-white font-medium rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm"
             onClick={() => {
               // Get the URL parameters
               const searchParams = new URLSearchParams(window.location.search);

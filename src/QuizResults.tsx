@@ -141,7 +141,13 @@ export default function QuizResults({
                 <div className="px-4 py-3 border-t border-white/30">
                     <div className="text-sm font-bold mb-2">Tools</div>
                     <button
-                        className="w-full py-2 mb-2 bg-[#191919] text-white font-medium rounded hover:bg-black transition-colors flex items-center justify-center text-sm"
+                        className="w-full py-2 mb-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded transition-colors flex items-center justify-center"
+                        onClick={() => navigate('/help')}
+                    >
+                        ❓ Help
+                    </button>
+                    <button
+                        className="w-full py-2 mb-2 bg-black text-white font-medium rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm"
                         onClick={() => {
                             navigate(`/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(purpose)}&level=${encodeURIComponent(level)}`);
                         }}
@@ -161,14 +167,14 @@ export default function QuizResults({
                                 const url = `/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(purpose)}&level=2`;
                                 navigate(url);
                             }}
-                            className="w-full py-2 mb-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded transition-colors"
+                            className="w-full py-2 mb-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded transition-colors"
                         >
                             Proceed to Level 2
                         </button>
                     )}
                     <button 
                         onClick={() => navigate("/")}
-                        className="w-full py-2 bg-[#a51515] hover:bg-red-800 text-white text-sm font-medium rounded transition-colors"
+                        className="w-full py-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded transition-colors"
                     >
                         Back to Home
                     </button>

@@ -25,7 +25,15 @@ export default function Homepage() {
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#F4F2EC] overflow-hidden homepage-container">
-      <div style={{ transform: 'scale(0.8)', transformOrigin: 'center', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'none' }}>
+      {/* Help Button */}
+      <button
+        onClick={() => navigate('/help')}
+        className="absolute top-4 right-4 bg-black text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors shadow-md z-20"
+      >
+        ? Help
+      </button>
+      
+      <div style={{ transform: 'scale(0.8)', transformOrigin: 'center', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
         {/* Main content area with card */}
         <div className="flex-1 w-full flex items-center justify-center">
           <div className="relative w-full max-w-4xl mx-auto px-4 flex flex-col items-center">
@@ -78,12 +86,12 @@ export default function Homepage() {
                   {/* Proceed Button */}
                   <div className="mt-3">
                     <button
-                      style={{ backgroundColor: '#fff', color: (!topic || !goal) ? '#b0b0b0' : '#a51515', width: '45%', fontWeight: 'bold', fontSize: '1.25rem' }}
-                      className={`p-3 rounded-xl transition shadow-md hover:bg-[#f5f5f5] text-xl`}
+                      style={{ backgroundColor: (!topic || !goal) ? '#b0b0b0' : '#000', color: '#fff', width: '45%', fontWeight: 'bold', fontSize: '1.25rem' }}
+                      className={`p-3 rounded-xl transition shadow-md hover:bg-gray-800 text-xl`}
                       disabled={!topic || !goal}
                       onClick={handleProceed}
                     >
-                      <span style={{ color: (!topic || !goal) ? '#b0b0b0' : '#a51515' }}>Proceed</span>
+                      <span style={{ color: '#fff' }}>Proceed</span>
                     </button>
                   </div>
                 </>
@@ -98,7 +106,7 @@ export default function Homepage() {
                     <div className="bg-white rounded-2xl p-4 px-5 flex items-center justify-between shadow-md level-container w-[70%]">
                       <span className="text-black text-xl font-medium ml-1">Beginner</span>
                       <button 
-                        className="bg-[#a51515] text-white font-bold py-2 px-6 rounded-lg flex items-center level-button"
+                        className="bg-black text-white font-bold py-2 px-6 rounded-lg flex items-center level-button hover:bg-gray-800 transition-colors"
                         onClick={() => {
                           const encodedTopic = encodeURIComponent(topic);
                           const encodedGoal = encodeURIComponent(goal);
@@ -116,7 +124,7 @@ export default function Homepage() {
                       <span className="text-black text-xl font-medium ml-1">Intermediate</span>
                       {levelProgress[topic]?.[goal]?.level2Unlocked ? (
                         <button 
-                          className="bg-[#a51515] text-white font-bold py-2 px-6 rounded-lg flex items-center level-button"
+                          className="bg-black text-white font-bold py-2 px-6 rounded-lg flex items-center level-button hover:bg-gray-800 transition-colors"
                           onClick={() => {
                             const encodedTopic = encodeURIComponent(topic);
                             const encodedGoal = encodeURIComponent(goal);
@@ -162,11 +170,11 @@ export default function Homepage() {
                     </div>
                   </div>
                   
-                  {/* Back button - white with red text */}
+                  {/* Back button - black with white text */}
                   <div className="mt-8 pl-4">
                     <button
-                      style={{ backgroundColor: '#fff', color: '#a51515', fontWeight: 'bold', fontSize: '1.125rem', width: 'auto' }}
-                      className="px-10 py-3 text-lg rounded-2xl shadow-md hover:bg-[#f5f5f5]"
+                      style={{ backgroundColor: '#000', color: '#fff', fontWeight: 'bold', fontSize: '1.125rem', width: 'auto' }}
+                      className="px-10 py-3 text-lg rounded-2xl shadow-md hover:bg-gray-800 transition-colors"
                       onClick={handleBack}
                     >
                       Back
