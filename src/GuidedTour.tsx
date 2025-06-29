@@ -229,33 +229,37 @@ export default function GuidedTour({ isVisible, onComplete, onSkip }: GuidedTour
           <p className="text-sm text-gray-600">{currentTourStep.content}</p>
         </div>
         
-        <div className="flex justify-between items-center">
-          <span className="text-xs text-gray-500">
-            {currentStep + 1} of {tourSteps.length}
-          </span>            <div className="flex gap-2">
+        <div className="flex flex-col space-y-3">
+          <div className="flex justify-center">
+            <span className="text-xs text-gray-500">
+              {currentStep + 1} of {tourSteps.length}
+            </span>
+          </div>
+          
+          <div className="flex flex-col space-y-2">
+            <button
+              onClick={handleNext}
+              className="w-full px-4 py-2 text-sm bg-black text-white rounded hover:bg-gray-800 transition-colors"
+            >
+              {currentStep === tourSteps.length - 1 ? 'Finish Tour' : 'Next'}
+            </button>
+            
+            {currentStep > 0 && (
               <button
-                onClick={handleSkip}
-                className="px-3 py-1 text-sm text-gray-600 hover:text-gray-800 transition-colors"
+                onClick={handlePrevious}
+                className="w-full px-4 py-2 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
               >
-                Skip Tour
+                Previous
               </button>
-              
-              {currentStep > 0 && (
-                <button
-                  onClick={handlePrevious}
-                  className="px-4 py-2 text-sm bg-black text-white rounded hover:bg-gray-800 transition-colors"
-                >
-                  Previous
-                </button>
-              )}
-              
-              <button
-                onClick={handleNext}
-                className="px-4 py-2 text-sm bg-black text-white rounded hover:bg-gray-800 transition-colors"
-              >
-                {currentStep === tourSteps.length - 1 ? 'Finish Tour' : 'Next'}
-              </button>
-            </div>
+            )}
+            
+            <button
+              onClick={handleSkip}
+              className="w-full px-3 py-1 text-sm text-gray-600 hover:text-gray-800 transition-colors border border-gray-300 rounded"
+            >
+              Skip Tour
+            </button>
+          </div>
         </div>
       </div>
       
