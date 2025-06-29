@@ -77,8 +77,8 @@ export default function QuizResults({
             <aside className="w-[30%] bg-[#a51515] text-white p-6 flex flex-col justify-between Quiz_side_bar p-10">
                 <div>
                     <div className="text-2xl font-bold mb-4 flex items-center gap-2">
-                        <img src="/logo.svg" className="w-8 h-8" alt="ReadSmart Logo" />
-                        ReadSmart
+                        <img src="/Group 27.png" alt="ReadSmart Logo" className="h-8 mr-2 inline-block align-middle" />
+                        <span className="font-bold text-white text-2xl align-middle"></span>
                     </div>
                     <div>
                         <h2 className="font-bold mb-2">Quiz Instruction</h2>
@@ -91,9 +91,13 @@ export default function QuizResults({
                         </p>
                     </div>
                     <button
-                        onClick={() => navigate("/reading")}
-                        className="mt-6 flex items-center gap-2 bg-black text-white py-2 px-4 rounded hover:bg-gray-800 transition"
-                    >Go Back to Reading
+                      className="w-full py-3 mt-4 bg-[#191919] text-white font-bold rounded-lg hover:bg-black transition-colors flex items-center justify-center text-lg"
+                      onClick={() => {
+                        // Navigate back to the reading page with the same topic, goal, and level
+                        navigate(`/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(purpose)}&level=${encodeURIComponent(level)}`);
+                      }}
+                    >
+                      Go Back to Reading
                     </button>
                 </div>
                 <img
@@ -126,6 +130,7 @@ export default function QuizResults({
                             >
                                 RETAKE
                             </button>
+                            {/* Only show "PROCEED TO LEVEL 2" button if user passed level 1 */}
                             {passed && level === '1' && (
                                 <button 
                                     onClick={() => {

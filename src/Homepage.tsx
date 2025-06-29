@@ -25,7 +25,7 @@ export default function Homepage() {
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#F4F2EC] overflow-hidden homepage-container">
-      <div style={{ transform: 'scale(0.8)', transformOrigin: 'center', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
+      <div style={{ transform: 'scale(0.8)', transformOrigin: 'center', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'none' }}>
         {/* Main content area with card */}
         <div className="flex-1 w-full flex items-center justify-center">
           <div className="relative w-full max-w-4xl mx-auto px-4 flex flex-col items-center">

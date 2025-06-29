@@ -354,10 +354,8 @@ export default function ReadingPage() {
       setCurrentSectionKey(sectionKeys[currentIndex + 1]);
       setCurrentSectionPartIndex(0);
     } else {
-      // This was the last section, navigate to the quiz
-      setTimeout(() => {
-        navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
-      }, 1000); // Short delay to allow the user to see the section was completed
+      // This was the last section, show congratulations and prompt to take quiz
+      setShowInstructions(false); // Hide instructions to show congratulations message
     }
   };
 
@@ -737,7 +735,7 @@ export default function ReadingPage() {
         
         {/* Bottom Buttons - Only keeping Help */}
         <div className="px-4 pb-4 pt-2 mt-auto space-y-3 border-t border-white/30 bg-[#a51515] sticky bottom-0 left-0 shadow-lg buttons-container">
-          <button className="flex items-center gap-2 text-white text-sm opacity-90 hover:opacity-100 hover:translate-x-0.5 transition-all duration-200">
+          <button className="flex items-center gap-2 text-white text-sm opacity-90 hover:opacity-100 hover:translate-x-0.5 transition-all duration-200 bg-[#a51515]" style={{ backgroundColor: '#a51515', color: 'white' }}>
             <span role="img" aria-label="help" className="text-base">❓</span>
             <span>Help</span>
           </button>
@@ -888,7 +886,7 @@ export default function ReadingPage() {
           <h3 className="font-bold text-lg">Instructions</h3>
         </div>          {/* Instructions content - ensure it doesn't shrink */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 w-full" style={{ minWidth: "320px" }}>
-          
+
           {instructionData ? (
             <>
               {showInstructions ? (
@@ -962,20 +960,63 @@ export default function ReadingPage() {
                   </div>
                 </div>
               ) : (
-                /* Cover Screen with Start Reading Button */
-                <div className="flex flex-col items-center justify-center h-full text-center p-4">
-                  <img src="/Group 27.png" alt="ReadSmart" className="h-16 mb-4" />
-                  <h3 className="text-lg font-bold text-gray-800 mb-2">{instructionData.title}</h3>
-                  <p className="text-sm text-gray-600 mb-6">
-                    This reading exercise will guide you through a research paper with structured instructions.
-                  </p>
-                  <button 
-                    onClick={startReading}
-                    className="px-6 py-3 bg-[#a51515] text-white font-medium rounded hover:bg-[#8b1010] transition-colors"
-                  >
-                    Start Reading
-                  </button>
-                </div>
+                /* Show either start reading or congratulations based on completed sections */
+                (() => {
+                  const allSectionsCompleted = instructionData && 
+                    Object.keys(instructionData.sections).length > 0 && 
+                    Object.keys(instructionData.sections).every(key => completedSections[key]);
+                    
+                  if (allSectionsCompleted) {
+                    // Congratulations screen after completing all sections
+                    return (
+                      <div className="flex flex-col items-center justify-center h-full text-center p-4">
+                        <img src="/Group 27.png" alt="ReadSmart" className="h-16 mb-4" />
+                        <h3 className="text-lg font-bold text-gray-800 mb-2">Congratulations!</h3>
+                        <p className="text-sm text-gray-600 mb-3">
+                          You've completed all reading sections for {getTopicName(params.topic)} - {getGoalName(params.goal)} (Level {params.level})!
+                        </p>
+                        <p className="text-sm text-gray-600 mb-6">
+                          You are now ready to test your knowledge with a quiz.
+                        </p>
+                        <div className="w-full flex justify-center">
+                          <button 
+                            onClick={() => {
+                              // Clear notes when navigating to quiz
+                              setNotes([]);
+                              localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
+                              
+                              // Clear references when navigating to quiz
+                              setReferences([]);
+                              localStorage.removeItem(`reading-references-${params.topic}-${params.goal}-${params.level}`);
+                              
+                              navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
+                            }}
+                            className="px-6 py-3 bg-[#a51515] text-white font-medium rounded hover:bg-[#8b1010] transition-colors"
+                          >
+                            Take Quiz
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  } else {
+                    // Initial start reading screen
+                    return (
+                      <div className="flex flex-col items-center justify-center h-full text-center p-4">
+                        <img src="/Group 27.png" alt="ReadSmart" className="h-16 mb-4" />
+                        <h3 className="text-lg font-bold text-gray-800 mb-2">{instructionData.title}</h3>
+                        <p className="text-sm text-gray-600 mb-6">
+                          This reading exercise will guide you through a research paper with structured instructions.
+                        </p>
+                        <button 
+                          onClick={startReading}
+                          className="px-6 py-3 bg-[#a51515] text-white font-medium rounded hover:bg-[#8b1010] transition-colors"
+                        >
+                          Start Reading
+                        </button>
+                      </div>
+                    );
+                  }
+                })()
               )}
             </>
           ) : (
@@ -1007,35 +1048,36 @@ export default function ReadingPage() {
           {/* Section completion indicator if needed */}
         </div>
         
-        {/* Bottom controls - ensure they don't shrink - only Take Quiz button */}
-        <div className="p-4 bg-gray-100 border-t w-full" style={{ minWidth: "320px" }}>
-          <div className="flex justify-center">
-            <button 
-              className={`px-6 py-3 text-base font-medium rounded-md shadow-md transition-colors ${
-                instructionData && Object.values(completedSections).every(Boolean)
-                  ? 'bg-[#a51515] hover:bg-[#8b1010] text-white cursor-pointer'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              }`}
-              disabled={!instructionData || !Object.values(completedSections).every(Boolean)}
-              onClick={() => {
-                if (instructionData && Object.values(completedSections).every(Boolean)) {
-                  // Navigate to quiz with appropriate query parameters
-                  // Clear notes when navigating to quiz
-                  setNotes([]);
-                  localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
-                  
-                  // Clear references when navigating to quiz
-                  setReferences([]);
-                  localStorage.removeItem(`reading-references-${params.topic}-${params.goal}-${params.level}`);
-                  
-                  navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
-                }
-              }}
-            >
-              Take Quiz
-            </button>
+        {/* Bottom controls - only show Take Quiz button when in reading mode */}
+        {showInstructions && (
+          <div className="p-4 bg-gray-100 border-t w-full" style={{ minWidth: "320px" }}>
+            <div className="flex justify-center">
+              <button 
+                className={`px-6 py-3 text-base font-medium rounded-md shadow-md transition-colors ${
+                  instructionData && Object.values(completedSections).every(Boolean)
+                    ? 'bg-[#a51515] hover:bg-[#8b1010] text-white cursor-pointer'
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }`}
+                disabled={!instructionData || !Object.values(completedSections).every(Boolean)}
+                onClick={() => {
+                  if (instructionData && Object.values(completedSections).every(Boolean)) {
+                    // Clear notes when navigating to quiz
+                    setNotes([]);
+                    localStorage.removeItem(`reading-notes-${params.topic}-${params.goal}-${params.level}`);
+                    
+                    // Clear references when navigating to quiz
+                    setReferences([]);
+                    localStorage.removeItem(`reading-references-${params.topic}-${params.goal}-${params.level}`);
+                    
+                    navigate(`/quiz?topic=${params.topic}&goal=${params.goal}&level=${params.level}`);
+                  }
+                }}
+              >
+                Take Quiz
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Note Modal - Improved visibility and positioning */}
@@ -1126,7 +1168,7 @@ export default function ReadingPage() {
             <div className="flex justify-end gap-2 mt-4">
               <button
                 type="button"
-                className="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition"
+                className="px-4 py-2 bg-[#a51515] text-white rounded hover:bg-[#8b1010] transition"
                 onClick={() => setShowReferencesModal(false)}
               >
                 Close

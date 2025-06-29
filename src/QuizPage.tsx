@@ -81,7 +81,7 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
           <div className="mb-6">
             <div className="text-xl font-bold mb-1 flex items-center gap-2">
               <img src="/logo.svg" alt="ReadSmart Logo" className="w-8 h-8" />
-              ReadSmart
+        
             </div>
           </div>
           <div>
@@ -97,7 +97,16 @@ export default function QuizPage({ quiz_title, quiz_instructions, quizData }: Qu
             </button>
 
             <button
-              onClick={() => navigate("/reading")}
+              onClick={() => {
+                // Get the URL parameters
+                const searchParams = new URLSearchParams(window.location.search);
+                const topic = searchParams.get('topic') || '';
+                const goal = searchParams.get('goal') || '';
+                const level = searchParams.get('level') || '';
+                
+                // Navigate back to the reading page with the same topic, goal, and level
+                navigate(`/reading?topic=${encodeURIComponent(topic)}&goal=${encodeURIComponent(goal)}&level=${encodeURIComponent(level)}`);
+              }}
               className="flex items-center gap-2 hover:underline"
             >
               Go Back to Reading
